@@ -42,10 +42,11 @@ path="/guides/original-medicare/",
 title="What Original Medicare Covers | Which Senior Plan",
 h1="What Original Medicare is",
 desc="Original Medicare is Part A and Part B. What they help pay, what you still owe in 2026, and how drugs and Medigap fit.",
+modified="2026-12-06",
 body="""
 <div class="answer"><p><strong>Short version:</strong> Original Medicare is Part A (hospital insurance) and Part B (medical insurance). It is the federal coverage itself, not a private plan. Drug coverage is a separate Part D plan. Medigap is optional extra insurance that helps pay your share.</p></div>
 <p>Part A helps cover inpatient hospital care, skilled nursing facility care, hospice, and some home health care. Part B helps cover services from doctors and other providers, outpatient care, home health care, durable medical equipment, and many preventive services such as screenings, vaccines, and yearly wellness visits.</p>
-<p>For 2026, Medicare.gov lists these standard Original Medicare costs. Most people pay no Part A premium because they paid Medicare taxes long enough, generally at least 10 years. If you have to buy Part A, the 2026 premium is $311 or $565 a month, depending on how long you or your spouse worked. The Part A hospital deductible is $1,736 for each benefit period. Days 1 through 60 in the hospital are $0 after that deductible. Days 61 through 90 are $434 a day. Lifetime reserve days are $868 a day. The standard Part B premium is $202.90 a month, the Part B deductible is $283 a year, and you usually pay 20 percent of the Medicare approved amount after the deductible. People with higher incomes pay more. Details and the income table are on the [[/guides/medicare-costs-2026/|2026 costs]] page.</p>
+<p>For 2026, Medicare.gov lists these standard Original Medicare costs. Most people pay no Part A premium because they paid Medicare taxes long enough, generally at least 10 years. If you have to buy Part A, the 2026 premium is $311 or $565 a month, depending on how long you or your spouse worked. The Part A hospital deductible is $1,736 for each benefit period. Days 1 through 60 in the hospital are $0 after that deductible. Days 61 through 90 are $434 a day. Lifetime reserve days are $868 a day. The standard Part B premium is $202.90 a month, the Part B deductible is $283 a year, and you usually pay 20 percent of the Medicare approved amount after the deductible. People with higher incomes pay more. Details and the income table are on the [[/guides/medicare-costs-2026/|2026 costs]] page. The 2027 Part A and Part B amounts CMS published are on the [[/guides/medicare-costs-2027/|2027 costs]] page. This paragraph stays the 2026 list.</p>
 <p>Original Medicare does not, by itself, pay for most outpatient prescriptions. You join a separate [[/guides/part-d/|Part D drug plan]] for that, or you get drug coverage through a Medicare Advantage plan instead of staying with Original Medicare. A [[/guides/medigap-plan-letters/|Medigap policy]] can help pay deductibles and coinsurance, but only if you have Original Medicare.</p>
 <h2>Who gets it automatically</h2>
 <p>Medicare.gov says some people get Part A and Part B without a separate signup because they already get benefits from Social Security or the Railroad Retirement Board. That includes people who start those benefits at least 4 months before they turn 65, people who have received disability benefits for 24 months, and people with ALS when disability benefits start. If you live in Puerto Rico or outside the United States, Medicare.gov says you get Part A automatically and must sign up if you want Part B. Everyone else contacts Social Security to sign up. See [[/guides/initial-enrollment-period/|the first enrollment period]].</p>
@@ -96,11 +97,20 @@ path="/guides/medigap-plan-letters/",
 title="Same Medigap Letter Means the Same Benefits",
 h1="Medigap plan letters",
 desc="In most states the same Medigap letter covers the same benefits. The 2026 chart, who can buy C or F, and the three state designs.",
-modified="2026-11-21",
+modified="2026-12-06",
 checked="21 Nov 2026",
 image="/assets/images/retirement-tea-papers.png",
 image_alt="Older hands resting on a mug beside printed charts and papers on a wooden table",
 image_caption="Thumbnail for the Medigap letter chart.",
+year={
+"coverage_year": "2026",
+"figures_status": "partial",
+"expiry_scope": "note",
+"valid_through": "2026-12-31",
+"valid_label": "31 Dec 2026",
+"expired_text": "The date on this device is past 31 Dec 2026. The Plan K and Plan L limits and the high deductible amount on this page are 2026 figures. The letter benefits are not a yearly table.",
+"note": """<p><strong>Only the dollar row is a 2026 figure.</strong> Plan K and Plan L out of pocket limits, and the high deductible amount, come from the 2026 Medicare.gov chart. This page does not print 2027 replacements. The yes and no benefit chart is not a yearly premium. This URL does not redirect.</p>""",
+},
 compare_html='<aside class="compare" aria-label="Check another Medigap rule"><p><strong>The letter is not the window.</strong> This chart is what a letter pays. Whether a company must sell it to you is a different question. The one time 6 month window is [[/guides/medigap-open-enrollment/|Medigap open enrollment]]. Later federal situations are [[/guides/medigap-guaranteed-issue-rights/|guaranteed issue rights]], and those usually do not include every letter.</p></aside>',
 body="""
 <div class="answer"><p><strong>Short version:</strong> In most states a Medigap letter means a fixed set of benefits. Plan G from one company has the same basic benefits as Plan G from another. The price is what changes. We do not list prices or company names.</p></div>
@@ -152,8 +162,16 @@ path="/guides/part-d/",
 title="Medicare Part D Drug Coverage | Which Senior Plan",
 h1="Medicare Part D drug coverage",
 desc="How 2026 Part D works: a $615 deductible, 25 percent coinsurance, and a $2,100 out of pocket cap. Plan premiums are not listed here.",
-modified="2026-11-20",
+modified="2026-12-06",
 checked="20 Nov 2026",
+year={
+"coverage_year": "2026",
+"figures_status": "published",
+"valid_through": "2026-12-31",
+"valid_label": "31 Dec 2026",
+"expired_text": "The date on this device is past 31 Dec 2026. The $615 deductible and the $2,100 cap on this page are 2026 figures. The 2027 caps are on the 2027 costs page.",
+"note": """<p><strong>The dollar amounts in the opening are 2026.</strong> The 2027 out of pocket cap, the highest deductible a plan may use, and the base premium in the penalty formula are on the [[/guides/medicare-costs-2027/|2027 costs]] page. This URL does not redirect. The phases described here are the 2026 standard benefit.</p>""",
+},
 body="""
 <div class="answer"><p><strong>Short version:</strong> Part D is outpatient drug coverage from a private plan that follows Medicare rules. In 2026 the standard deductible is $615 and the out of pocket cap is $2,100. After that cap you pay nothing for covered drugs. Your actual premium and drug prices depend on the plan.</p></div>
 <p>You can get Part D as a standalone drug plan alongside Original Medicare, or as part of a Medicare Advantage plan. Medicare.gov says you need Part A or Part B to join a standalone drug plan, and both Part A and Part B to join a Medicare Advantage plan.</p>
@@ -452,11 +470,19 @@ path="/guides/medicare-costs-2026/",
 title="2026 Medicare Costs and Premiums | Which Senior Plan",
 h1="Medicare costs in 2026",
 desc="Official 2026 Part A and Part B premiums, deductibles, and income brackets from CMS and Medicare.gov. Private plan premiums are not listed.",
-modified="2026-11-20",
+modified="2026-12-06",
 checked="20 Nov 2026",
 image=COST_THUMB,
 image_alt=COST_THUMB_ALT,
 image_caption="Thumbnail for this costs guide.",
+year={
+"coverage_year": "2026",
+"figures_status": "published",
+"valid_through": "2026-12-31",
+"valid_label": "31 Dec 2026",
+"expired_text": "The date on this device is past 31 Dec 2026. These are 2026 amounts. The 2027 amounts are on the 2027 costs page.",
+"note": """<p><strong>Coverage year 2026.</strong> CMS published the 2027 Part A and Part B amounts on 17 Nov 2026. They are on the [[/guides/medicare-costs-2027/|2027 costs]] page. This URL is the 2026 record. It does not redirect to the 2027 page, and the 2027 page does not redirect here. Each URL is canonical to itself.</p>""",
+},
 compare_html='<aside class="compare" aria-label="Check another year"><p><strong>2027 figures are out.</strong> CMS published the [[/guides/medicare-costs-2027/|2027 Part A and Part B amounts]] on 17 Nov 2026. The income brackets that raise them are on the [[/guides/irmaa-brackets-2027/|2027 IRMAA page]]. This page stays the 2026 table.</p></aside>',
 body="""
 <div class="answer"><p><strong>Short version:</strong> These are the 2026 amounts CMS and Medicare.gov published for Part A and Part B. They are not quotes for a Medicare Advantage, Part D, or Medigap policy. Those prices are set by the plan.</p></div>
@@ -568,14 +594,22 @@ path="/guides/medicare-savings-programs/",
 title="2026 Medicare Savings Program Income Limits",
 h1="Medicare Savings Program income limits in 2026",
 desc="2026 monthly limits from Medicare.gov: QMB $1,350, SLMB $1,616, and QI $1,816 for one person. Your state may go higher.",
-modified="2026-11-21",
-checked="21 Nov 2026",
+modified="2026-12-06",
+checked="6 Dec 2026",
 image="/assets/images/calculator-tax-forms.png",
 image_alt="Calculator, pen and paperwork on a kitchen table",
 image_caption="Thumbnail for the 2026 Medicare Savings Program income limits.",
-compare_html='<aside class="compare" aria-label="Check another income rule"><p><strong>These limits are not Extra Help, and they are not IRMAA.</strong> [[/guides/extra-help/|Extra Help]] is the drug program. A savings program that pays the Part B premium can bring Extra Help with it. People above these incomes have the opposite problem: the [[/guides/irmaa-brackets-2027/|2027 IRMAA brackets]] add to the Part B premium instead of paying it. The premium itself is on the [[/guides/medicare-costs-2026/|2026 costs]] page.</p></aside>',
+year={
+"coverage_year": "2026",
+"figures_status": "published",
+"valid_through": "2026-12-31",
+"valid_label": "31 Dec 2026",
+"expired_text": "The date on this device is past 31 Dec 2026. This dollar table is a 2026 record. Open the 2027 savings program page before you use it for the new year.",
+"note": """<p><strong>Coverage year 2026.</strong> Medicare.gov, read 6 Dec 2026, still labels this income and resource table 2026. This URL keeps that table. It does not redirect to the [[/guides/medicare-savings-programs-2027/|2027 savings program page]]. That page does not redirect here. Each URL is canonical to itself. After 31 Dec 2026, treat these dollars as the prior year until Medicare.gov prints a 2027 table.</p>""",
+},
+compare_html='<aside class="compare" aria-label="Check another income rule"><p><strong>These limits are not Extra Help, and they are not IRMAA.</strong> [[/guides/extra-help/|Extra Help]] is the drug program. A savings program that pays the Part B premium can bring Extra Help with it. People above these incomes have the opposite problem: the [[/guides/irmaa-brackets-2027/|2027 IRMAA brackets]] add to the Part B premium instead of paying it. The premium itself is on the [[/guides/medicare-costs-2026/|2026 costs]] page. The [[/guides/medicare-savings-programs-2027/|2027 savings program page]] is where a later table will go. This page does not redirect there.</p></aside>',
 body="""
-<div class="answer"><p><strong>Short version:</strong> Medicare.gov, read 21 Nov 2026, still labels the Medicare Savings Program income and resource table as 2026. For one person the monthly income limits are $1,350 for QMB, $1,616 for SLMB, and $1,816 for QI. A couple is $1,824, $2,184, and $2,455. Resource limits for those three are $9,950 and $14,910. This page does not print 2027 limits. Medicare.gov has not put a 2027 table on that page.</p></div>
+<div class="answer"><p><strong>Short version:</strong> Medicare.gov, read 6 Dec 2026, still labels the Medicare Savings Program income and resource table as 2026. For one person the monthly income limits are $1,350 for QMB, $1,616 for SLMB, and $1,816 for QI. A couple is $1,824, $2,184, and $2,455. Resource limits for those three are $9,950 and $14,910. This page does not print 2027 limits. Medicare.gov has not put a 2027 table on that page.</p></div>
 <p>The programs help pay Medicare costs. They do not replace Medicare. Your state Medicaid agency takes the application and decides which program fits. Each [[/states/|state page]] names the agency and the phone numbers from the Medicaid.gov directory. Apply there even if the numbers below look too low for your household.</p>
 <div class="tablewrap"><table class="list"><thead><tr><th scope="col">Program</th><th scope="col">What Medicare.gov says it pays</th><th scope="col">2026 monthly income, one person / couple</th><th scope="col">2026 resources, one person / couple</th></tr></thead><tbody>
 <tr><th scope="row">QMB</th><td>Part A premium if you pay one, the Part B premium, and deductibles, coinsurance, and copays for services Medicare covers</td><td>$1,350 / $1,824</td><td>$9,950 / $14,910</td></tr>
@@ -587,15 +621,15 @@ body="""
 <!--NEXT_READS-->
 <h2>What each program pays, and what it does not</h2>
 <p>QMB is the wide one. It can pay the Part A premium if you do not have premium free Part A, the Part B premium, and the deductibles, coinsurance, and copays for services and items Medicare covers. Medicare.gov says providers are not allowed to bill a QMB enrollee for those Medicare covered services. A small Medicaid copay can still show up. Show the Medicare card and the Medicaid or QMB card at each visit. If you have Original Medicare, a Medicare Summary Notice can also show that you are in QMB.</p>
-<p>SLMB and QI pay the Part B premium only. They do not, on Medicare.gov's description, pay the Part A premium or the doctor bills QMB stops. Both require Part A and Part B. The standard 2026 Part B premium those programs can cover is $202.90 a month, on the [[/guides/medicare-costs-2026/|2026 costs]] page. The program pays that premium. It is not a check for some other amount, and it is not the [[/guides/medicare-give-back-benefit/|Part B give back]] some Advantage plans advertise.</p>
+<p>SLMB and QI pay the Part B premium only. They do not, on Medicare.gov's description, pay the Part A premium or the doctor bills QMB stops. Both require Part A and Part B. The standard 2026 Part B premium those programs can cover is $202.90 a month, on the [[/guides/medicare-costs-2026/|2026 costs]] page. The 2027 standard premium is on the [[/guides/medicare-costs-2027/|2027 costs]] page. It is not an income limit. The program pays that premium. It is not a check for some other amount, and it is not the [[/guides/medicare-give-back-benefit/|Part B give back]] some Advantage plans advertise.</p>
 <p>QI has three extra rules, all on the same Medicare.gov page. You apply every year to stay in it. States approve applications first come, first served, and people who had QI the year before get priority. QI is only for people who do not qualify for other Medicaid coverage. You might still qualify for a different savings program if QI is closed.</p>
 <p>QDWI is the odd row. The income limits are much higher and the resource limits are much lower: $4,000 for one person and $6,000 for a couple, not the $9,950 and $14,910 used for QMB, SLMB, and QI. Medicare.gov limits it to people who have a disability, are working, and lost Social Security disability benefits and premium free Part A because they returned to work. It pays the Part A premium only. The 2026 Part A premiums, $311 or $565 depending on work quarters, are on the costs page. QDWI's section on the savings program page does not say it includes Extra Help. The QMB, SLMB, and QI sections do.</p>
 <h2>Extra Help comes with three of the four</h2>
 <p>If you qualify for QMB, SLMB, or QI, Medicare.gov says you also get [[/guides/extra-help/|Extra Help]] with drug costs, and that you pay no more than $12.65 in 2026 for each drug the plan covers. That $12.65 line is a 2026 sentence on the savings program page. It is not the 2027 Extra Help copay schedule, which the Extra Help page keeps separate because Medicare.gov put those copays under a 2027 heading.</p>
-<p>Full Medicaid is broader than these four programs. Someone can have both Medicare and Medicaid without being in QMB. The difference is on the [[/guides/medicare-and-medicaid/|Medicare and Medicaid]] page. A [[/guides/ship-counseling/|SHIP counselor]] can sit with the application. This site has no form and does not send your name to an agency.</p>
+<p>Full Medicaid is broader than these four programs. Someone can have both Medicare and Medicaid without being in QMB. The difference is on the [[/guides/medicare-and-medicaid/|Medicare and Medicaid]] page. A [[/guides/ship-counseling/|SHIP counselor]] can sit with the application. This site has no form and does not send your name to an agency. Which Senior Plan does not sell plans or rank companies.</p>
 """,
 faqs=[
-("Are the Medicare Savings Program limits still the 2026 numbers?", "Yes, on the Medicare.gov page read 21 Nov 2026. The income and resource tables are labeled 2026. This page does not guess a 2027 table."),
+("Are the Medicare Savings Program limits still the 2026 numbers?", "Yes, on the Medicare.gov page read 6 Dec 2026. The income and resource tables are labeled 2026. The 2027 page on this site does not guess a replacement table."),
 ("What if my income is a little over the table?", "Apply anyway. Medicare.gov says Alaska and Hawaii use slightly higher income limits, and that you may qualify in your state even if income or resources are higher than the federal figures, because some income and resources are not counted."),
 ("Does QMB stop doctor bills?", "For services and items Medicare covers, Medicare.gov says providers are not allowed to bill a QMB enrollee for the deductible, coinsurance, or copay. A small Medicaid copay can still apply. Show both cards."),
 ],
@@ -605,8 +639,9 @@ sources=[
 ("2026 Medicare Parts A and B premiums and deductibles", "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles"),
 ("Where can people get help with Medicaid and CHIP?", "https://www.medicaid.gov/about-us/where-can-people-get-help-medicaid-chip"),
 ],
-related=[("/guides/extra-help/", "Extra Help"), ("/guides/medicare-and-medicaid/", "Medicare and Medicaid"), ("/guides/medicare-costs-2026/", "2026 premiums"), ("/states/", "State Medicaid contacts")],
+related=[("/guides/medicare-savings-programs-2027/", "2027 savings page"), ("/guides/extra-help/", "Extra Help"), ("/guides/medicare-and-medicaid/", "Medicare and Medicaid"), ("/guides/medicare-costs-2026/", "2026 premiums"), ("/states/", "State Medicaid contacts")],
 next_reads=[
+("/guides/medicare-savings-programs-2027/", "2027 savings program page, with the lines still missing", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
 ("/guides/extra-help/", "Extra Help drug limits that can come with these programs", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
 ("/guides/medicare-and-medicaid/", "How full Medicaid differs from a savings program", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
 ("/guides/ship-counseling/", "Free help with the state application", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
@@ -619,14 +654,23 @@ path="/guides/extra-help/",
 title="Extra Help: 2026 Limits and 2027 Drug Copays",
 h1="Extra Help with drug costs",
 desc="2026 Extra Help limits are $23,940 income and $18,090 resources. 2027 copays are up to $5.80 and $14.40.",
-modified="2026-11-20",
-checked="20 Nov 2026",
+modified="2026-12-06",
+checked="6 Dec 2026",
 image="/assets/images/calculator-tax-forms.png",
 image_alt="Calculator, pen and paperwork on a kitchen table",
 image_caption="Thumbnail for the Extra Help guide.",
-compare_html='<aside class="compare" aria-label="Check another help program"><p><strong>Extra Help is one program.</strong> A [[/guides/medicare-savings-programs/|Medicare Savings Program]] can pay the Part B premium and may bring Extra Help with it. People with higher income have the opposite problem: the [[/guides/irmaa-brackets-2027/|2027 IRMAA brackets]] add a Part D amount on top of the plan premium.</p></aside>',
+year={
+"coverage_year": "2026",
+"figures_status": "partial",
+"expiry_scope": "note",
+"valid_through": "2026-12-31",
+"valid_label": "31 Dec 2026",
+"expired_text": "The date on this device is past 31 Dec 2026. The income table on this page is a 2026 record. The 2027 copays are a different section.",
+"note": """<p><strong>Two years on one page.</strong> The income and resource table is the 2026 table Medicare.gov still prints, read 6 Dec 2026. The copays under the 2027 heading are already published. This URL does not redirect. The [[/guides/extra-help-2027/|2027 Extra Help page]] separates what is known for 2027 from the lines that are still missing. After 31 Dec 2026, do not read the 2026 income table as the new year.</p>""",
+},
+compare_html='<aside class="compare" aria-label="Check another help program"><p><strong>Extra Help is one program.</strong> A [[/guides/medicare-savings-programs/|Medicare Savings Program]] can pay the Part B premium and may bring Extra Help with it. People with higher income have the opposite problem: the [[/guides/irmaa-brackets-2027/|2027 IRMAA brackets]] add a Part D amount on top of the plan premium. Copays Medicare.gov already lists for 2027 are also on the [[/guides/extra-help-2027/|2027 Extra Help page]].</p></aside>',
 body="""
-<div class="answer"><p><strong>Short version:</strong> Extra Help pays toward Part D premiums, deductibles, and other drug costs for people with limited income and resources. Medicare.gov, read 20 Nov 2026, still labels the income and resource table as 2026: $23,940 and $18,090 for one person, $32,460 and $36,100 for a married couple. The same page puts the copays under a 2027 heading: up to $5.80 for a generic and up to $14.40 for a brand name drug. You also pay no Part D late penalty while you have Extra Help.</p></div>
+<div class="answer"><p><strong>Short version:</strong> Extra Help pays toward Part D premiums, deductibles, and other drug costs for people with limited income and resources. Medicare.gov, read 6 Dec 2026, still labels the income and resource table as 2026: $23,940 and $18,090 for one person, $32,460 and $36,100 for a married couple. The same page puts the copays under a 2027 heading: up to $5.80 for a generic and up to $14.40 for a brand name drug. You also pay no Part D late penalty while you have Extra Help.</p></div>
 <h2>Who gets it without an application</h2>
 <p>Medicare.gov lists three automatic paths: full benefit Medicaid, a [[/guides/medicare-savings-programs/|Medicare Savings Program]] that pays the Part B premium, or Supplemental Security Income from Social Security. Medicare mails a notice. The notice can also name a drug plan if you do not have one, and you can pick a different plan. If you still meet the limits, you keep Extra Help next year. A notice arrives if you lose it or if you are moved to a different plan. If no notice comes, Medicare.gov says you keep Extra Help and you keep the same plan.</p>
 <p>Everyone else applies through Social Security. You can apply for Extra Help and a Medicare Savings Program at the same time. Social Security sends the state what it needs to start the savings program application unless you say not to on the Extra Help form. A [[/guides/ship-counseling/|SHIP counselor]] can help with the paperwork at no charge. If income or resources change later, you can apply again at any time.</p>
@@ -637,9 +681,10 @@ body="""
 <tr><th scope="row">Individual</th><td>$23,940</td><td>$18,090</td></tr>
 <tr><th scope="row">Married couple</th><td>$32,460</td><td>$36,100</td></tr>
 </tbody></table></div>
-<p>Medicare.gov says these limits may go up each year. On 20 Nov 2026 the page still headed that table "2026." It also has a link asking about Alaska and Hawaii, but the dollar limits for those states were not in the main table. This page does not invent them. The [[/guides/medicare-savings-programs/|savings program guide]] has a related note: Alaska and Hawaii use slightly higher income limits for those programs, and the higher dollars were not on the federal table we read.</p>
+<p>Medicare.gov says these limits may go up each year. On 6 Dec 2026 the page still headed that table "2026." It also has a link asking about Alaska and Hawaii, but the dollar limits for those states were not in the main table. This page does not invent them. The [[/guides/medicare-savings-programs/|savings program guide]] has a related note: Alaska and Hawaii use slightly higher income limits for those programs, and the higher dollars were not on the federal table we read.</p>
 <p>A different 2026 figure lives on the Medicare Savings Programs page, not in the Extra Help copay list: people who get Extra Help through that route pay no more than $12.65 in 2026 for each drug the plan covers. That sentence is about 2026. It is not the 2027 schedule below.</p>
 <h2>What Medicare.gov says you pay in 2027</h2>
+<p>The year split, including the income lines Medicare.gov has not moved to 2027, is on the [[/guides/extra-help-2027/|2027 Extra Help page]]. The schedule below stays here so this guide still answers the copay question.</p>
 <p>Under the heading "What you'll pay under Extra Help in 2027," Medicare.gov lists a plan premium of $0 and a plan deductible of $0. At a pharmacy in the plan's network, the copay is up to $5.80 for each generic and up to $14.40 for each brand name drug. Once total drug costs reach $2,400, including certain payments made for you, you pay $0 for each covered drug for the rest of the year. The $2,400 threshold is the same 2027 Part D cap on the [[/guides/medicare-costs-2027/|2027 costs]] page. It is not a new number invented here.</p>
 <p>One tighter cap sits on top of that. If you also have full Medicaid and you are in the Qualified Medicare Beneficiary program, Medicare.gov says you pay no more than $4.90 for each covered drug in 2027. QMB is the program that also stops providers from billing you Medicare deductibles and coinsurance. It is described on the savings program page.</p>
 <p>These $0 premium and $0 deductible lines are what Extra Help charges. They are not the premium every Part D plan charges people who do not have Extra Help. Plan premiums without Extra Help are on Medicare.gov's plan finder, not on this site. The [[/guides/part-d/|Part D]] page explains the 2026 standard benefit, including the $615 deductible ceiling and the $2,100 cap, for people who are not in Extra Help.</p>
@@ -656,7 +701,7 @@ sources=[
 ("Medicare Savings Programs", "https://www.medicare.gov/basics/costs/help/medicare-savings-programs"),
 ("2027 Medicare Parts A and B premiums and deductibles", "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"),
 ],
-related=[("/guides/part-d/", "Part D"), ("/guides/medicare-savings-programs/", "Medicare Savings Programs"), ("/guides/irmaa-brackets-2027/", "2027 IRMAA"), ("/guides/ship-counseling/", "Free help applying")],
+related=[("/guides/extra-help-2027/", "2027 Extra Help"), ("/guides/part-d/", "Part D"), ("/guides/medicare-savings-programs/", "Medicare Savings Programs"), ("/guides/irmaa-brackets-2027/", "2027 IRMAA"), ("/guides/ship-counseling/", "Free help applying")],
 next_reads=[
 ("/guides/medicare-savings-programs/", "Medicare Savings Programs that can include Extra Help", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
 ("/guides/part-d/", "How Part D works without Extra Help", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
@@ -830,13 +875,14 @@ title="Is the Medicare Give Back Benefit Real?",
 h1="Is the Medicare give back benefit real?",
 desc="Yes, but it is a Medicare Part B premium reduction some Advantage plans offer, not a check. What CMS rules and Medicare.gov say.",
 published="2026-11-18",
+modified="2026-12-06",
 checked="18 Nov 2026",
 image="/assets/images/calculator-tax-forms.png",
 image_alt="Calculator, pen and paperwork on a kitchen table",
 image_caption="AI-generated thumbnail for this give back guide.",
 body="""
 <div class="answer"><p><strong>Short version:</strong> Yes, the benefit is real, but Medicare.gov calls it a Part B premium reduction, not a give back. Only some Medicare Advantage plans offer it. It lowers what is withheld from your Social Security check or billed to you. It is never paid to you as cash.</p></div>
-<p>Medicare.gov says some Medicare Advantage plans will help pay all or part of a member's Part B premium, and that this is sometimes called a Medicare Part B premium reduction. The feature is not available in every area, and a specific plan has to choose to offer it. The standard 2026 Part B premium is $202.90 a month, and the reduction cannot be larger than that amount.</p>
+<p>Medicare.gov says some Medicare Advantage plans will help pay all or part of a member's Part B premium, and that this is sometimes called a Medicare Part B premium reduction. The feature is not available in every area, and a specific plan has to choose to offer it. The standard 2026 Part B premium is $202.90 a month, and the reduction cannot be larger than that amount. That ceiling is the 2026 standard premium. The 2027 standard premium is on the [[/guides/medicare-costs-2027/|2027 costs]] page. This page does not guess a 2027 give back amount, because the plan sets it.</p>
 <p>CMS rules describe how the reduction works. A Medicare Advantage plan that offers it agrees to accept a lower monthly payment from Medicare, and in exchange the member's Part B premium bill or Social Security withholding goes down by a set amount, in multiples of 10 cents. The rule says the reduction will never result in a payment to the beneficiary. If the reduction is larger than what someone actually owes under a hold harmless rule, the person simply owes nothing more that month, not a refund.</p>
 <p>The size of the reduction is set by the plan and can be different from one county to the next, including $0 in many plans. Plans publish the figure in that year's Summary of Benefits, not on this site. A plan with a large premium reduction can still have a network, prior approval rules, and its own deductible or copays. Read the whole plan, not just the premium line, before you compare it with [[/guides/original-medicare-vs-medicare-advantage/|Original Medicare]] or another Medicare Advantage plan.</p>
 <p>This site does not say which plan to pick. Compare the real numbers for plans sold where you live on the Medicare Plan Finder at Medicare.gov, or ask a free [[/guides/ship-counseling/|SHIP counselor]] to go through a specific plan's Summary of Benefits with you.</p>
@@ -902,11 +948,19 @@ title="2027 Medicare Part B Premium Is $209.40",
 h1="Medicare costs in 2027",
 desc="CMS 2027 Part B premium is $209.40, Part A hospital deductible is $1,776, and the Part D out of pocket cap is $2,400.",
 published="2026-11-19",
-modified="2026-11-20",
-checked="20 Nov 2026",
+modified="2026-12-06",
+checked="6 Dec 2026",
 image=COST_THUMB,
 image_alt=COST_THUMB_ALT,
 image_caption="Thumbnail for this costs guide.",
+year={
+"coverage_year": "2027",
+"figures_status": "published",
+"valid_through": "2027-12-31",
+"valid_label": "31 Dec 2027",
+"expired_text": "The date on this device is past 31 Dec 2027. These are 2027 amounts. Do not treat them as a later year.",
+"note": """<p><strong>Coverage year 2027.</strong> These are the amounts CMS published on 17 Nov 2026. The [[/guides/medicare-costs-2026/|2026 costs]] page stays up as the prior year record. Neither URL redirects to the other. Each one is canonical to itself.</p>""",
+},
 compare_html='<aside class="compare" aria-label="Check another year"><p><strong>Need 2026 instead?</strong> The [[/guides/medicare-costs-2026/|2026 Part A and Part B table]] stays posted for this coverage year. Bracket rules are on the [[/guides/irmaa-brackets-2027/|2027 IRMAA page]].</p></aside>',
 body="""
 <div class="answer"><p><strong>Short version:</strong> On 17 Nov 2026, CMS published the 2027 Part A and Part B amounts. The standard Part B premium is $209.40 a month. The Part A hospital deductible is $1,776 per benefit period. Medicare.gov lists the 2027 Part D out of pocket threshold at $2,400. These are federal figures, not a quote for a private Advantage, Part D, or Medigap plan.</p></div>
@@ -952,7 +1006,7 @@ sources=[
 ("How much does Medicare drug coverage cost?", "https://www.medicare.gov/health-drug-plans/part-d/basics/costs"),
 ("Announcement of CY 2027 MA Capitation Rates and Part C and Part D Payment Policies", "https://www.cms.gov/files/document/2027-announcement.pdf"),
 ],
-related=[("/guides/medicare-costs-2026/", "2026 costs"), ("/guides/part-d/", "Part D"), ("/guides/medicare-savings-programs/", "Help paying"), ("/guides/original-medicare/", "Original Medicare")],
+related=[("/guides/medicare-costs-2026/", "2026 costs"), ("/guides/part-d/", "Part D"), ("/guides/medicare-savings-programs/", "Help paying"), ("/guides/medicare-savings-programs-2027/", "2027 savings page"), ("/guides/original-medicare/", "Original Medicare")],
 next_reads=[
 ("/guides/medicare-costs-2026/", "2026 Medicare costs table", COST_THUMB_SM, COST_THUMB_ALT),
 ("/guides/part-d/", "How Part D drug coverage works", COST_THUMB_SM, COST_THUMB_ALT),
@@ -967,11 +1021,19 @@ title="2027 IRMAA Starts Above $112,000 Single",
 h1="2027 IRMAA brackets for Part B and Part D",
 desc="The 2027 IRMAA surcharge starts above $112,000 single or $224,000 joint. CMS Part B and Part D amounts.",
 published="2026-11-20",
-modified="2026-11-20",
+modified="2026-12-06",
 checked="20 Nov 2026",
 image=COST_THUMB,
 image_alt=COST_THUMB_ALT,
 image_caption="Thumbnail for the 2027 IRMAA brackets.",
+year={
+"coverage_year": "2027",
+"figures_status": "published",
+"valid_through": "2027-12-31",
+"valid_label": "31 Dec 2027",
+"expired_text": "The date on this device is past 31 Dec 2027. These brackets are the 2027 table.",
+"note": """<p><strong>Coverage year 2027.</strong> CMS published these brackets on 17 Nov 2026. The 2026 brackets stay on the [[/guides/medicare-costs-2026/|2026 costs]] page. There is no separate 2026 IRMAA URL, and this page does not redirect.</p>""",
+},
 compare_html='<aside class="compare" aria-label="Check another year"><p><strong>Check the other year before you quote a number.</strong> SSA\'s premiums page, read 20 Nov 2026, still prints the [[/guides/medicare-costs-2026/|2026 chart]] (above $109,000 single). CMS published the [[/guides/medicare-costs-2027/|2027 premium]] and these brackets on 17 Nov 2026. A late signup charge is a different bill: [[/guides/general-enrollment-and-penalties/|the Part B penalty]].</p></aside>',
 body="""
 <div class="answer"><p><strong>Short version:</strong> In 2027, the income related monthly adjustment (IRMAA) starts when modified adjusted gross income is above $112,000 on an individual return or above $224,000 on a joint return. CMS says it affects roughly 9 percent of people with Part B, and about the same share of people with Part D. The Part B add on is part of the Part B premium. The Part D add on is extra, on top of whatever the drug plan charges. Below $112,000 and $224,000, the Part B total is the standard $209.40 and the Part D add on is $0.</p></div>
@@ -1083,5 +1145,141 @@ next_reads=[
 ("/guides/medigap-plan-letters/", "Which letters the guide is talking about", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
 ("/guides/medicare-advantage-open-enrollment/", "The January switch is not automatically a trial right", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
 ("/guides/ship-counseling/", "Ask SHIP before you rely on a row", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+],
+)
+
+# 2027 MSP income and resource dollars stay empty until Medicare.gov or CMS
+# labels a 2027 table. Do not calculate them from a poverty guideline.
+add(
+path="/guides/medicare-savings-programs-2027/",
+title="2027 Medicare Savings Limits Not Posted Yet",
+h1="Medicare Savings Program limits in 2027",
+desc="Medicare.gov still labels savings program income limits as 2026. This 2027 page does not guess the next table. No plan sales.",
+published="2026-12-06",
+modified="2026-12-06",
+checked="6 Dec 2026",
+image="/assets/images/calculator-tax-forms.png",
+image_alt="Calculator, pen and paperwork on a kitchen table",
+image_caption="Thumbnail for the 2027 savings program page.",
+year={
+"coverage_year": "2027",
+"figures_status": "awaiting",
+"missing": [
+"2027 monthly income limit for QMB, one person and a couple",
+"2027 monthly income limit for SLMB, one person and a couple",
+"2027 monthly income limit for QI, one person and a couple",
+"2027 monthly income limit for QDWI, one person and a couple",
+"2027 resource limits for all four programs",
+"2027 Alaska and Hawaii dollar amounts",
+],
+"note": """<p><strong>2027 income and resource limits are not printed on this page.</strong> Medicare.gov, read 6 Dec 2026, still labels its savings program tables 2026. This URL is where the 2027 table will go when that source labels one. It does not redirect to the [[/guides/medicare-savings-programs/|2026 table]]. The 2026 URL does not redirect here. Which Senior Plan does not sell plans or rank companies.</p>""",
+},
+body="""
+<div class="answer"><p><strong>Short version:</strong> There is no 2027 Medicare Savings Program income table on this page. Medicare.gov, read 6 Dec 2026, still labels QMB, SLMB, QI, and QDWI limits as 2026. This site will not invent the next numbers. Which Senior Plan does not sell plans or rank companies.</p></div>
+<p>The programs themselves do not expire on 1 Jan 2027. Your state Medicaid agency still takes the application and still decides which program fits. Each [[/states/|state page]] names the agency from the Medicaid.gov directory. Apply there even if you cannot find a 2027 dollar line.</p>
+<h2>What CMS has already published for 2027</h2>
+<p>A savings program pays a Medicare premium. It does not set that premium. On 17 Nov 2026, CMS published the 2027 Part A and Part B amounts. The standard Part B premium is $209.40 a month. People who must buy Part A pay $328 a month with at least 30 quarters of work, or $597 a month with fewer than 30. Those figures are on the [[/guides/medicare-costs-2027/|2027 costs]] page, copied from the CMS fact sheet.</p>
+<p>If you qualify for QMB, SLMB, or QI, the help is aimed at that Part B premium. QMB can also cover the Part A premium when you do not have premium free Part A, plus deductibles, coinsurance, and copays for services Medicare covers. SLMB and QI, on the Medicare.gov description, pay the Part B premium only. QDWI pays the Part A premium only, for some working people with a disability who lost premium free Part A. None of those sentences is a 2027 income limit. They describe the bill the program can pay.</p>
+<p>Do not subtract $209.40 from your income and call the result a limit. The income test is a separate table. CMS published the premium. It did not, on the fact sheet we read, publish the savings program income table.</p>
+<h2>What is still the 2026 table</h2>
+<p>The last federal income and resource table we could read is the one Medicare.gov labels 2026. It lives on the [[/guides/medicare-savings-programs/|2026 savings program page]], including the Alaska and Hawaii footnote. That footnote says the income limits are slightly higher in those two states, and it does not print the higher dollars. The same footnote says you may qualify in another state even if your income or resources are over the federal line, because some states do not count certain income or resources. This page does not copy the 2026 grid a second time.</p>
+<p>The April 2026 booklet Save money on your Medicare costs, CMS product 12132, prints that same 2026 table and says the limits may change in 2027. It does not print 2027 dollars either.</p>
+<!--NEXT_READS-->
+<h2>How to use this page on 1 Jan 2027</h2>
+<p>When the calendar changes, three things are true at once. The coverage year is 2027, so a 2026 premium is the wrong premium. The income table on Medicare.gov may still say 2026, because that is what it said on 6 Dec 2026. And the state, not this website, decides the application.</p>
+<ul>
+<li>Use $209.40 as the standard 2027 Part B premium a savings program can pay, not as an income cutoff.</li>
+<li>Use the 2026 income table only as the last table Medicare.gov has labeled. Do not relabel it 2027.</li>
+<li>Apply with the state even if you are near the line or over it. Medicare.gov tells people to apply anyway.</li>
+<li>If you are in QI, apply again for the new year. Medicare.gov says QI is yearly, states approve first come, first served, and people who had QI the year before get priority. QI is only for people who do not qualify for other Medicaid coverage.</li>
+<li>Ignore a 2027 grid that does not link to Medicare.gov or CMS. This page will not fill the missing lines from a blog, a calculator, or a poverty guideline this site did not read on an official savings program table.</li>
+</ul>
+<h2>What each program does, without a 2027 dollar line</h2>
+<p>QMB is the wide program. Medicare.gov says providers are not allowed to bill a QMB enrollee for Medicare covered deductibles, coinsurance, or copays. A small Medicaid copay can still appear. Show the Medicare card and the Medicaid or QMB card at each visit. If you have Original Medicare, a Medicare Summary Notice can also show that you are in QMB.</p>
+<p>SLMB and QI do not, on that description, stop the doctor bill the way QMB does. Both require Part A and Part B. The [[/guides/medicare-give-back-benefit/|Part B give back]] some Advantage plans advertise is a different thing. It is a plan feature, not a savings program, and it is not a check.</p>
+<p>If you qualify for QMB, SLMB, or QI, Medicare.gov says you also get [[/guides/extra-help/|Extra Help]] with drug costs. The savings program page caps that route at $12.65 in 2026 for each covered drug. That sentence is labeled 2026. The 2027 Extra Help copays are a different schedule, on the [[/guides/extra-help-2027/|2027 Extra Help page]]. Do not mix the two.</p>
+<p>Full Medicaid is broader than these four programs. The difference is on the [[/guides/medicare-and-medicaid/|Medicare and Medicaid]] page. A [[/guides/ship-counseling/|SHIP counselor]] can sit with the application. This site has no form.</p>
+<h2>Where the new numbers will go</h2>
+<p>When Medicare.gov or CMS labels a 2027 income and resource table, the dollars will be added on this URL, the checked date will change, and the missing list at the top will come off. The 2026 page will keep the 2026 table so the old year is not erased. We will not point both URLs at one canonical page, because the years are not the same fact. We will not redirect one year to the other.</p>
+""",
+faqs=[
+("Has Medicare.gov posted 2027 Medicare Savings Program income limits?", "Not on the page read 6 Dec 2026. The tables are still labeled 2026. This page does not guess a 2027 table."),
+("What should I use on 1 January 2027?", "Use the 2027 Part B premium of $209.40 from the CMS fact sheet as the premium a savings program can pay, not as an income limit. Use the 2026 income table only as the last table Medicare.gov has labeled. Apply with your state even if you are over that line."),
+("Does this site sell plans or rank companies?", "No. Which Senior Plan does not sell plans or rank companies. There is no quote form."),
+],
+sources=[
+("Medicare Savings Programs", "https://www.medicare.gov/basics/costs/help/medicare-savings-programs"),
+("2027 Medicare Parts A and B premiums and deductibles", "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"),
+("Save money on your Medicare costs, CMS product 12132, April 2026", "https://www.medicare.gov/publications/12132-save-money-on-your-medicare-costs.pdf"),
+("Help with drug costs", "https://www.medicare.gov/basics/costs/help/drug-costs"),
+],
+related=[("/guides/medicare-savings-programs/", "2026 savings table"), ("/guides/extra-help-2027/", "2027 Extra Help"), ("/guides/medicare-costs-2027/", "2027 premiums"), ("/states/", "State Medicaid contacts")],
+next_reads=[
+("/guides/medicare-savings-programs/", "The 2026 income table Medicare.gov still prints", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
+("/guides/medicare-costs-2027/", "2027 Part B premium a savings program can pay", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
+("/guides/extra-help-2027/", "2027 Extra Help copays, and the income lines still missing", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
+("/guides/ship-counseling/", "Free help with the state application", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+],
+)
+
+add(
+path="/guides/extra-help-2027/",
+title="2027 Extra Help Copays Are Published",
+h1="Extra Help in 2027",
+desc="2027 Extra Help copays are up to $5.80 and $14.40. Income limits on Medicare.gov are still the 2026 table. No plan sales.",
+published="2026-12-06",
+modified="2026-12-06",
+checked="6 Dec 2026",
+image="/assets/images/calculator-tax-forms.png",
+image_alt="Calculator, pen and paperwork on a kitchen table",
+image_caption="Thumbnail for the 2027 Extra Help copays.",
+year={
+"coverage_year": "2027",
+"figures_status": "partial",
+"missing": [
+"2027 Extra Help income limit, one person and a couple",
+"2027 Extra Help resource limit, one person and a couple",
+"2027 Alaska and Hawaii Extra Help dollar amounts",
+],
+"note": """<p><strong>Copays for 2027 are published. Income limits for 2027 are not.</strong> Medicare.gov, read 6 Dec 2026, puts copays under a 2027 heading and still heads the income table 2026. This URL does not redirect to the [[/guides/extra-help/|Extra Help guide]]. That guide does not redirect here. Which Senior Plan does not sell plans or rank companies.</p>""",
+},
+body="""
+<div class="answer"><p><strong>Short version:</strong> Medicare.gov, read 6 Dec 2026, already lists what Extra Help charges in 2027. The plan premium is $0, the deductible is $0, a generic is up to $5.80, and a brand name drug is up to $14.40. After total drug costs reach $2,400, the copay is $0. The income and resource table on that same page is still headed 2026. This page does not invent a 2027 income limit. Which Senior Plan does not sell plans or rank companies.</p></div>
+<p>Extra Help pays toward Part D premiums, deductibles, and other drug costs for people with limited income and resources. The program rules, including who gets it without an application, are on the [[/guides/extra-help/|Extra Help guide]]. This page is only the year split.</p>
+<h2>2027 amounts Medicare.gov has printed</h2>
+<div class="tablewrap"><table class="list"><thead><tr><th scope="col">2027 Extra Help charge</th><th scope="col">What Medicare.gov lists</th></tr></thead><tbody>
+<tr><th scope="row">Plan premium</th><td>$0</td></tr>
+<tr><th scope="row">Plan deductible</th><td>$0</td></tr>
+<tr><th scope="row">Generic drug at a network pharmacy</th><td>Up to $5.80</td></tr>
+<tr><th scope="row">Brand name drug at a network pharmacy</th><td>Up to $14.40</td></tr>
+<tr><th scope="row">After total drug costs reach $2,400</th><td>$0 for each covered drug</td></tr>
+<tr><th scope="row">Full Medicaid and QMB, each covered drug</th><td>No more than $4.90</td></tr>
+</tbody></table></div>
+<p>The $2,400 line includes certain payments made for you. It is the 2027 threshold on that Medicare.gov page. It is not a new number from this site. The $0 premium and $0 deductible are what Extra Help charges. They are not the premium or deductible on every Part D plan for people who do not have Extra Help. Those plan prices stay on Medicare.gov.</p>
+<p>The tighter $4.90 cap is only for people who have full Medicaid and are in QMB. QMB is the savings program that also stops providers from billing Medicare deductibles and coinsurance. It is described on the [[/guides/medicare-savings-programs/|savings program]] page.</p>
+<!--NEXT_READS-->
+<h2>2026 income limits are still the ones on the page</h2>
+<p>Under the heading for 2026, Medicare.gov lists income of $23,940 and resources of $18,090 for one person, and income of $32,460 and resources of $36,100 for a married couple. The page says these limits may go up each year. On 6 Dec 2026 the heading was still 2026. Alaska and Hawaii have a separate link on that page, and the main table did not include their dollars. This page does not invent them.</p>
+<p>A different 2026 drug figure sits on the savings program page, not in this copay list. People who get Extra Help through QMB, SLMB, or QI pay no more than $12.65 in 2026 for each covered drug. That sentence is about 2026. It is not the 2027 schedule above.</p>
+<h2>What to do when the year turns</h2>
+<p>On 1 Jan 2027 you can use the copay table on this page, because Medicare.gov already put it under 2027. You cannot use a 2027 income cutoff from this site, because there is not one. If your income is near the 2026 line, apply anyway. Social Security takes Extra Help applications for people who do not get it automatically. Full Medicaid, a savings program that pays the Part B premium, or SSI can bring Extra Help with no separate form. You can apply for Extra Help and a savings program at the same time.</p>
+<p>Extra Help lasts through 31 Dec of the year even if income changes in the middle of the year. People with Medicaid or Extra Help may change drug coverage once a month. You pay no Part D late penalty while you have Extra Help. The [[/guides/extra-help/|main Extra Help guide]] keeps those rules, plus the warning about discount cards. This URL does not replace that guide, and neither URL redirects to the other.</p>
+<p>When Medicare.gov labels a 2027 income and resource table, those dollars will be added here, the missing list will come off, and the checked date will change. Until then the list at the top is the honest gap.</p>
+""",
+faqs=[
+("Are the 2027 Extra Help copays posted?", "Yes. Medicare.gov, read 6 Dec 2026, lists a $0 premium, a $0 deductible, up to $5.80 for a generic, up to $14.40 for a brand name drug, and $0 after total drug costs reach $2,400. Full Medicaid plus QMB is no more than $4.90."),
+("Are the 2027 Extra Help income limits posted?", "No. The income and resource table on Medicare.gov is still headed 2026: $23,940 and $18,090 for one person, and $32,460 and $36,100 for a couple. This page does not invent a 2027 income limit."),
+("Does this site sell plans or rank companies?", "No. Which Senior Plan does not sell plans or rank companies. There is no quote form."),
+],
+sources=[
+("Help with drug costs", "https://www.medicare.gov/basics/costs/help/drug-costs"),
+("Medicare Savings Programs", "https://www.medicare.gov/basics/costs/help/medicare-savings-programs"),
+],
+related=[("/guides/extra-help/", "Extra Help rules"), ("/guides/medicare-savings-programs-2027/", "2027 savings page"), ("/guides/part-d/", "Part D"), ("/guides/ship-counseling/", "Free help applying")],
+next_reads=[
+("/guides/extra-help/", "Who gets Extra Help and how to apply", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
+("/guides/medicare-savings-programs-2027/", "2027 savings program limits, still not posted", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
+("/guides/medicare-costs-2027/", "2027 Medicare costs from CMS", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
+("/guides/part-d/", "How Part D works without Extra Help", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
 ],
 )

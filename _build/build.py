@@ -123,7 +123,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="{kind}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og_img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">
-<link rel="icon" href="{u("/favicon.svg")}" type="image/svg+xml"><link rel="stylesheet" href="{u("/assets/style.css")}?v=4">{ldh}{ga_head}
+<link rel="icon" href="{u("/favicon.svg")}" type="image/svg+xml"><link rel="stylesheet" href="{u("/assets/style.css")}?v=5">{ldh}{ga_head}
 </head><body><a class="skip" href="#main">Skip to content</a>
 <div class="banner"><div class="wrap"><p>Independent guide. Not a government site. Not insurance advice. No plan sales and no quote forms.</p></div></div>
 <header class="site"><div class="wrap"><a class="brand" href="{u("/")}"><span class="mark">{LOGO}</span><span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
@@ -131,7 +131,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <footer class="site"><div class="wrap"><p><strong>{BRAND}</strong> explains senior health plan choices in plain English, using public federal and state pages. We are not affiliated with or endorsed by the U.S. government or the federal Medicare program. We do not sell plans.</p>
 <p class="flinks"><a href="{u("/about/")}">About</a> | <a href="{u("/editorial-policy/")}">Editorial and sources</a> | <a href="{u("/image-policy/")}">Image policy</a> | <a href="{u("/terms/")}">Terms of use</a> | <a href="{u("/privacy/")}">Privacy</a> | <a href="{u("/disclaimer/")}">Disclaimer</a> | <a href="{u("/ad-disclosure/")}">Advertising disclosure</a> | <a href="{u("/copyright/")}">Copyright and DMCA</a> | <a href="{u("/contact/")}">Contact</a> | {cookie}</p>
 {legal_html}</div></footer>
-<script src="{u("/assets/site.js")}?v=1" defer></script>{consent}{beacon}
+<script src="{u("/assets/site.js")}?v=2" defer></script>{consent}{beacon}
 </body></html>'''
 
 def picker(selected=""):
@@ -209,6 +209,34 @@ def next_reads_html(items, heading="Keep reading"):
 def compare_box(html_inner):
     return f'<aside class="compare" aria-label="Check another year">{html_inner}</aside>'
 
+def year_banner(g):
+    """Year rollover banner. Dates are editorial constants, not the build clock.
+    awaiting or partial keeps a missing list and does not invent dollars.
+    data-valid-through lets site.js mark a record after that calendar day.
+    Year URLs stay canonical to themselves. This does not emit a redirect.
+    """
+    meta = g.get("year")
+    if not meta:
+        return ""
+    status = meta.get("figures_status") or "published"
+    valid = meta.get("valid_through") or ""
+    label = meta.get("valid_label") or ""
+    expired = meta.get("expired_text") or ""
+    scope = meta.get("expiry_scope") or "page"
+    note = expand(meta.get("note") or "")
+    missing = meta.get("missing") or []
+    miss = ""
+    if missing and status != "published":
+        items = "".join(f"<li>{E(item)}</li>" for item in missing)
+        miss = '<div class="year-missing"><p><strong>Still not filled from a primary source:</strong></p><ul>' + items + "</ul></div>"
+    attrs = f' data-coverage-year="{E(str(meta.get("coverage_year") or ""))}" data-figures="{E(status)}"'
+    hook = ""
+    if valid and scope == "page":
+        attrs += f' data-valid-through="{E(valid)}" data-valid-label="{E(label)}" data-expired-text="{E(expired)}"'
+    elif valid and scope == "note":
+        hook = f'<p class="year-expiry" data-valid-through="{E(valid)}" data-valid-label="{E(label)}" data-expired-text="{E(expired)}"></p>'
+    return f'<aside class="year-status"{attrs}>{note}{hook}{miss}</aside>'
+
 def guide_pages():
     for g in GUIDES:
         related = list(g["related"])
@@ -230,8 +258,9 @@ def guide_pages():
             mid_placed = False
         mid_block = "" if mid_placed else mid
         compare = expand(g.get("compare_html", ""))
+        ybanner = year_banner(g)
         body = f'''<article class="prose"><h1>{E(g["h1"])}</h1>{byline(gchecked)}{notice()}
-{thumb}{compare}
+{ybanner}{thumb}{compare}
 {body_html}
 {mid_block}
 {faq_block(g["faqs"])}
@@ -248,9 +277,9 @@ def guides_index():
     groups = [
         ("The two paths", [0, 1, 2]),
         ("Medigap letters", [3, 19, 24]),
-        ("Drugs", [4, 15]),
+        ("Drugs", [4, 15, 26]),
         ("Deadlines", [5, 6, 7, 8, 9, 10]),
-        ("Costs and help", [11, 22, 23, 12, 13, 14, 16, 17]),
+        ("Costs and help", [11, 22, 23, 12, 13, 14, 25, 16, 17]),
         ("Comparing", [18]),
         ("Programs and benefits", [20, 21]),
     ]
@@ -263,8 +292,9 @@ def guides_index():
         ("Which guide should I read first?", "Start with Original Medicare or Medicare Advantage, then open the deadline or the cost that applies to you."),
         ("How many national guides are here?", f"{len(GUIDES)} explainers on the federal rules, plus a page for each state and the District of Columbia."),
     ]
-    GUIDES_INDEX_UPDATED = "2026-11-21"
-    body = f'<article class="prose"><h1>Guides</h1>{byline(GUIDES_INDEX_UPDATED)}{notice()}<p>{len(GUIDES)} explainers on the federal rules, plus a page for each state and the District of Columbia. Start with the choice between Original Medicare and Medicare Advantage, then open the deadline or the cost that applies to you. The <a href="{u("/guides/medicare-costs-2027/")}">2027 Medicare costs</a> page has the new Part A and Part B amounts from CMS. Income brackets that raise those premiums are on the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA</a> page. The <a href="{u("/guides/medigap-guaranteed-issue-rights/")}">guaranteed issue</a> page lists when a company must sell a Medigap policy, and the <a href="{u("/guides/medicare-savings-programs/")}">savings program</a> page has the 2026 income limits Medicare.gov still prints.</p>{"".join(blocks)}<p><a href="{u("/states/")}">State contacts</a> · <a href="{u("/guides/how-to-compare-plans/")}">How to compare plans</a></p>{faq_block(faqs)}</article>'
+    GUIDES_INDEX_UPDATED = "2026-12-06"
+    GUIDES_INDEX_CHECKED = "6 Dec 2026"
+    body = f'<article class="prose"><h1>Guides</h1>{byline(GUIDES_INDEX_CHECKED)}{notice()}<p>{len(GUIDES)} explainers on the federal rules, plus a page for each state and the District of Columbia. Start with the choice between Original Medicare and Medicare Advantage, then open the deadline or the cost that applies to you. The <a href="{u("/guides/medicare-costs-2027/")}">2027 Medicare costs</a> page has the new Part A and Part B amounts from CMS. Income brackets that raise those premiums are on the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA</a> page. The <a href="{u("/guides/medigap-guaranteed-issue-rights/")}">guaranteed issue</a> page lists when a company must sell a Medigap policy, and the <a href="{u("/guides/medicare-savings-programs/")}">savings program</a> page has the 2026 income limits Medicare.gov still printed on 6 Dec 2026. The <a href="{u("/guides/medicare-savings-programs-2027/")}">2027 savings program page</a> lists the lines still missing and does not invent a table.</p>{"".join(blocks)}<p><a href="{u("/states/")}">State contacts</a> · <a href="{u("/guides/how-to-compare-plans/")}">How to compare plans</a></p>{faq_block(faqs)}</article>'
     desc = "Plain English guides to Medicare plan choices, deadlines, Medigap letters, Part D, PACE, and state help lines."
     write("/guides/", page("/guides/", "Which Medicare Guide Should I Read?", desc, body,
                            [article_ld("Guides", "/guides/", modified=GUIDES_INDEX_UPDATED), faq_ld(faqs)],
@@ -333,7 +363,7 @@ def state_pages():
 </tbody></table></div>
 <p class="note">Numbers are copied from the shiphelp.org page for this state. If a line has changed, use the locator on that site.</p>
 <h2>Medicaid and Medicare Savings Programs</h2>
-<p>Medicare Savings Programs help pay Medicare premiums and, for QMB, other Medicare cost sharing. The 2026 federal income limits are on our <a href="{u("/guides/medicare-savings-programs/")}">savings program guide</a>. The state can use higher limits. Apply with the agency below, which is the row Medicaid.gov publishes.</p>
+<p>Medicare Savings Programs help pay Medicare premiums and, for QMB, other Medicare cost sharing. The federal income table Medicare.gov still labels 2026 is on our <a href="{u("/guides/medicare-savings-programs/")}">savings program guide</a>. The <a href="{u("/guides/medicare-savings-programs-2027/")}">2027 page</a> says whether a newer table is posted. The state can use higher limits. Apply with the agency below, which is the row Medicaid.gov publishes.</p>
 <div class="tablewrap"><table class="stats"><tbody>
 <tr><th scope="row">Agency</th><td>{E(s["medicaid"]["agency"])}</td></tr>
 {med_rows}
@@ -344,7 +374,7 @@ def state_pages():
 {medigap_note(s)}
 {doi}{extra_html}{compare}
 <h2>What is the same in every state</h2>
-<p>Part A and Part B rules, the 2026 federal premiums on our <a href="{u("/guides/medicare-costs-2026/")}">costs page</a>, and the <a href="{u("/guides/enrollment-periods/")}">enrollment deadlines</a> come from federal law. Advantage and drug plans that are actually sold here are local. Compare them on Medicare.gov or with the counseling program above. Read <a href="{u("/guides/original-medicare-vs-medicare-advantage/")}">Original Medicare or Medicare Advantage</a> before you pick a path.</p>
+<p>Part A and Part B rules, the <a href="{u("/guides/medicare-costs-2026/")}">2026 federal premiums</a> and the <a href="{u("/guides/medicare-costs-2027/")}">2027 federal premiums</a>, and the <a href="{u("/guides/enrollment-periods/")}">enrollment deadlines</a> come from federal law. Advantage and drug plans that are actually sold here are local. Compare them on Medicare.gov or with the counseling program above. Read <a href="{u("/guides/original-medicare-vs-medicare-advantage/")}">Original Medicare or Medicare Advantage</a> before you pick a path.</p>
 {mid}{faq_block(faqs)}
 <section class="sources"><h2>Sources</h2>{src_list(sources)}
 <p class="note">Last checked {checked}. SHIP facts are from that state's shiphelp.org page. Medicaid facts are from the Medicaid.gov state directory.</p></section>
@@ -360,6 +390,7 @@ def state_pages():
                 desc = f"SHIP, Medicaid, and Medigap contacts for {label}. Official numbers only. No plan sales."
             title = f"Which Medicare Help Is in {label}?"
             mod = None
+        mod = "2026-12-06"
         write(path, page(path, title, desc, body, [article_ld(h1, path, modified=mod), faq_ld(faqs)],
                          [("/", "Home"), ("/states/", "States"), (path, label)], kind="article", lastmod=mod))
 
@@ -389,7 +420,7 @@ def home():
     faqs = [
         ("Which plan does this site tell me to pick?", "None. The guides explain Original Medicare, Medicare Advantage, Medigap letters, Part D, and enrollment deadlines. Medicare.gov and a SHIP counselor can show plans sold where you live. We do not sell plans."),
         ("Is Which Senior Plan part of Medicare?", "No. We are not affiliated with or endorsed by the U.S. government or the federal Medicare program."),
-        ("Where do the dollar amounts come from?", "A dollar amount appears only when an official page labels it for that year, such as 2026 or 2027. Private plan premiums and plan names are not listed."),
+        ("Where do the dollar amounts come from?", "A dollar amount appears only when an official page labels it for that year, such as 2026 or 2027. A 2027 savings program income table is not listed, because Medicare.gov has not labeled one. Private plan premiums and plan names are not listed."),
     ]
     body = f'''<section class="hero"><h1>Which senior health plan should you look at?</h1>
 <p class="answer">Plain English guides to Original Medicare, Medicare Advantage, Medigap letters, Part D, enrollment deadlines, and the free counseling office in every state. We cite Medicare.gov, CMS, shiphelp.org, and state agencies. We do not sell plans.</p>
@@ -398,13 +429,13 @@ def home():
 <p class="btnrow"><a class="btn" href="{u("/guides/original-medicare-vs-medicare-advantage/")}">Compare the two paths</a> <a class="btn alt" href="{u("/guides/enrollment-periods/")}">See the deadlines</a></p>
 </section>
 <h2>Start here</h2><ul class="cards">{cards}</ul>
-<h2>All {len(GUIDES)} guides</h2><p><a href="{u("/guides/")}">Browse every explainer</a>, from the <a href="{u("/guides/medicare-costs-2027/")}">2027 premium table</a> and the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA brackets</a> to Extra Help, PACE, and Medigap open enrollment. The <a href="{u("/guides/medigap-guaranteed-issue-rights/")}">guaranteed issue rights</a> page is the federal list of times a company must sell a Medigap policy. The <a href="{u("/guides/medicare-savings-programs/")}">2026 Medicare Savings Program limits</a> are the QMB, SLMB, and QI table. When you are ready to look at real contracts, read <a href="{u("/guides/how-to-compare-plans/")}">how to compare plans</a>.</p>
+<h2>All {len(GUIDES)} guides</h2><p><a href="{u("/guides/")}">Browse every explainer</a>, from the <a href="{u("/guides/medicare-costs-2027/")}">2027 premium table</a> and the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA brackets</a> to Extra Help, PACE, and Medigap open enrollment. The <a href="{u("/guides/medigap-guaranteed-issue-rights/")}">guaranteed issue rights</a> page is the federal list of times a company must sell a Medigap policy. The <a href="{u("/guides/medicare-savings-programs/")}">2026 Medicare Savings Program limits</a> are the QMB, SLMB, and QI table Medicare.gov still prints. The <a href="{u("/guides/medicare-savings-programs-2027/")}">2027 savings program page</a> is ready and does not guess a table that is not published. When you are ready to look at real contracts, read <a href="{u("/guides/how-to-compare-plans/")}">how to compare plans</a>.</p>
 <h2>How the numbers are chosen</h2>
 <p>A dollar amount appears only when an official page labels it for that year. Private plan premiums and plan names do not appear, because we will not invent them. The editorial rules are public on the <a href="{u("/editorial-policy/")}">editorial and sources policy</a>.</p>
 {faq_block(faqs)}'''
     write("/", page("/", "Which Senior Health Plan Should I Pick?",
                     "Which senior health plan should you look at? Plain English guides to Original Medicare, Advantage, Medigap, Part D, and free counseling.",
-                    body, faq_ld(faqs), lastmod="2026-11-21"))
+                    body, faq_ld(faqs), lastmod="2026-12-06"))
 
 def simple(path, title, desc, h1, inner, legal=False, modified=None):
     body = f'<article class="prose"><h1>{E(h1)}</h1>{inner}</article>'
@@ -424,7 +455,7 @@ def legal_pages():
 <p>See a mistake? <a href="{u("/contact/")}">Write to us</a> and include the page and the official source.</p>''')
     simple("/editorial-policy/", f"Editorial and Sources Policy | {BRAND}",
            "How Which Senior Plan checks Medicare facts, what it will not publish, and how to ask for a correction.",
-           "Editorial and sources policy", f'''<p>Last updated 19 Nov 2026.</p>
+           "Editorial and sources policy", f'''<p>Last updated 6 Dec 2026.</p>
 <p>This is not legal advice. This is not medical advice. This is not insurance advice. The pages are general information so you can read the federal rules before you talk with Social Security, Medicare, a SHIP counselor, or your state.</p>
 <h2>What we will publish</h2>
 <ul>
@@ -437,16 +468,19 @@ def legal_pages():
 <ul>
 <li>A premium, copay, or plan name we did not read on an official page. Private plan prices are left to Medicare.gov and SHIP.</li>
 <li>A recommendation to buy, drop, or switch a specific plan.</li>
-<li>A figure for a later year on an earlier year page. The Extra Help page shows some copays under a 2027 heading; those stay off the 2026 Extra Help explainer until we publish a matching year page.</li>
+<li>A later year figure presented as if it belonged to an earlier year. The Extra Help guide keeps the 2026 income table and links to the 2027 Extra Help page for copays Medicare.gov already lists. 2027 income limits stay off every page until Medicare.gov labels them.</li>
 <li>A state insurance department link we could not open. Ten states are missing that link on purpose.</li>
 <li>Anything presented as an official Medicare communication. We are not affiliated with or endorsed by the U.S. government or the federal Medicare program.</li>
 </ul>
 <h2>How a page is corrected</h2>
 <p>Email the address on the <a href="{u("/contact/")}">contact page</a> with the URL, the sentence, and the official page that disagrees. If we confirm the error, we change the page and we keep the last checked date honest. We do not backdate a page to look freshly updated when the words did not change.</p>
+<h2>Year pages</h2>
+<p>A dollar amount stays on the page for the year the official source labels. The <a href="{u("/guides/medicare-savings-programs/")}">2026 savings program table</a> keeps its URL. The <a href="{u("/guides/medicare-savings-programs-2027/")}">2027 savings program page</a> is a different URL. Those two pages do not redirect to each other. Each one is canonical to itself. The same rule applies to the <a href="{u("/guides/medicare-costs-2026/")}">2026 costs</a> page, the <a href="{u("/guides/medicare-costs-2027/")}">2027 costs</a> page, and the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA</a> page. The 2026 income brackets that raise the Part B premium stay on the 2026 costs page. There is no second URL for them.</p>
+<p>If Medicare.gov or CMS has not printed a 2027 table, the 2027 page says so and lists the missing lines. It does not calculate a limit from the poverty level. After 31 Dec 2026, a browser marks a 2026 dollar page as a prior year record. The words stay so the old table is not thrown away. Which Senior Plan does not sell plans or rank companies.</p>
 <h2>Dates</h2>
 <p>datePublished on the first version of these pages is {PUBLISHED}, the day the sources were read. It is not the clock time of a later rebuild. dateModified changes only when the words change.</p>
 <h2>Independence</h2>
-<p>No insurer pays for a mention. There are no affiliate links. An AdSense account tag may be present for domain verification before any ad units appear. See the <a href="{u("/ad-disclosure/")}">advertising disclosure</a>.</p>''', legal=True, modified="2026-11-19")
+<p>No insurer pays for a mention. There are no affiliate links. An AdSense account tag may be present for domain verification before any ad units appear. See the <a href="{u("/ad-disclosure/")}">advertising disclosure</a>.</p>''', legal=True, modified="2026-12-06")
     simple("/image-policy/", f"Image Policy | {BRAND}", "How Which Senior Plan handles images, logos, and government seals.",
            "Image policy", f'''<p>Last updated 19 Nov 2026.</p>
 <h2>What we use</h2><p>The mark and the social image are simple graphics we drew for this site. They do not include a government seal, the Medicare name, or a picture of a person.</p>
@@ -476,11 +510,11 @@ def legal_pages():
 <h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
 <h2>Children</h2><p>The site is not directed to children under 13.</p>''', legal=True, modified="2026-11-19")
     simple("/disclaimer/", f"Disclaimer | {BRAND}", "Which Senior Plan is not a government site, does not sell insurance, and does not give insurance advice.",
-           "Disclaimer", f'''<p>Last updated {D}.</p>
+           "Disclaimer", f'''<p>Last updated 6 Dec 2026.</p>
 <h2>Not a government site</h2><p>Which Senior Plan is not affiliated with or endorsed by the U.S. government or the federal Medicare program. It is not a state Medicaid agency and not a SHIP program. The Medicare name on these pages identifies the federal program. It is not our name.</p>
 <h2>Not insurance advice and no sales</h2><p>This is not legal advice. This is not medical advice. This is not insurance advice. We do not sell plans, and we do not take leads. Enrollment deadlines and penalties are described so you can read the official rule. They are not a personal calculation.</p>
-<h2>Figures go stale</h2><p>We label 2026 amounts and the date we checked the source. The official page controls if they disagree. Private premiums are not on this site because we did not publish a number we did not read.</p>
-<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for a coverage decision you make after reading the site. See the <a href="{u("/terms/")}">terms of use</a>.</p>''', legal=True)
+<h2>Figures go stale</h2><p>We label the year on an amount and the date we checked the source. A 2026 table stays a 2026 table after the year turns. A 2027 page does not invent limits the official source has not printed. The official page controls if the numbers disagree. Private premiums are not on this site because we did not publish a number we did not read. We do not sell plans or rank companies.</p>
+<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for a coverage decision you make after reading the site. See the <a href="{u("/terms/")}">terms of use</a>.</p>''', legal=True, modified="2026-12-06")
     simple("/copyright/", f"Copyright and DMCA Policy | {BRAND}", "Copyright notice and how to send a DMCA takedown for Which Senior Plan.",
            "Copyright and DMCA policy", f'''<p>Last updated {D}. Original text and graphics are owned by Joshua Israel Ventures LLC. Facts are cited to public government and SHIP pages. See the <a href="{u("/image-policy/")}">image policy</a>.</p>
 <h2>Reporting infringement</h2><p>Email <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a> with your name, a description of the work, the URL on our site, a good faith statement, a statement under penalty of perjury that you are the owner or authorized to act, and your signature. We review notices and remove material when the claim holds.</p>
