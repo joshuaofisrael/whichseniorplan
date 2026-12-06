@@ -203,6 +203,26 @@ for g in GUIDES:
     page = htmls.get(rel, "")
     if not re.search(r'href="/guides/"', page):
         fail(f"detail-missing-hub {rel}")
+    y = g.get("year")
+    if y:
+        if 'class="year-status"' not in page:
+            fail(f"noyear {rel}")
+        if f'href="https://whichseniorplan.com{g["path"]}"' not in page:
+            fail(f"year-canonical {rel}")
+        if y.get("valid_through") and f'data-valid-through="{y["valid_through"]}"' not in page:
+            fail(f"novalid {rel}")
+        if y.get("figures_status") == "published" and y.get("missing"):
+            fail(f"published-but-missing {rel}")
+        if y.get("figures_status") in ("awaiting", "partial") and y.get("missing"):
+            if "Still not filled from a primary source" not in page:
+                fail(f"nomissing {rel}")
+        if g["path"] == "/guides/medicare-savings-programs-2027/" and y.get("figures_status") == "awaiting":
+            for banned in ("$1,350", "$1,616", "$1,816", "$1,824", "$2,184", "$2,455", "$5,405", "$7,299", "$9,950", "$14,910", "$4,000", "$6,000"):
+                if banned in page:
+                    fail(f"invented-msp {banned}")
+        if g["path"] in ("/guides/medicare-savings-programs-2027/", "/guides/extra-help-2027/"):
+            if "does not sell plans or rank companies" not in page:
+                fail(f"nosalesline {rel}")
 shub = htmls.get("states/index.html", "")
 for s in STATES:
     path = f'/states/{s["slug"]}/'

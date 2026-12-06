@@ -65,6 +65,12 @@ figure.hero-thumb figcaption a{color:var(--muted);text-decoration:underline}
 .next-reads a.nr-title:hover{text-decoration:underline;color:var(--teal)}
 .compare{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
 .compare p{margin:.25rem 0}
+.year-status{background:var(--notice);border:1px solid #efd7a4;border-left:5px solid var(--gold);border-radius:8px;padding:.75rem 1rem;margin:1rem 0}
+.year-status.is-expired{border-color:#8a3b12;background:#fff1e8}
+.year-status p{margin:.35rem 0}
+.year-missing ul{margin:.3rem 0 .2rem}
+.year-expiry:empty{display:none}
+.year-expired-note{font-weight:750}
 .consent{position:fixed;z-index:40;left:0;right:0;bottom:0;background:#12324a;color:#fff;padding:.75rem 0;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
 .consent .wrap{display:flex;flex-wrap:wrap;gap:.55rem .6rem;align-items:center}
 .consent p{margin:0;flex:1 1 18rem}
