@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Site QA. Usage: check.py [--launch]
 Preview (default): noindex on every page, root-relative paths, CNAME present, no beacon, no GA4.
-Launch: indexable except 404, Cloudflare beacon and the GA4 loader on every page.
-Fails if GA4_ID is empty, or if any page lacks the beacon or the GA4 loader.
+Launch: indexable except 404, Cloudflare beacon and the Google tag on every page.
+Fails if GA4_ID is empty, or if any page lacks the beacon or the Google tag.
 """
 import glob, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,12 +62,23 @@ if LAUNCH:
         fail("bad-ga4-id")
 
 consent_js = open(os.path.join(ROOT, "assets", "consent.js"), encoding="utf-8").read()
-if "data-gtag-src" not in consent_js or "analytics_storage" not in consent_js:
+if "wsp-consent" not in consent_js or "analytics_storage" not in consent_js:
     fail("consent-js")
-if consent_js.count("loadGa()") != 3:
-    fail("consent-js-calls")
+if 'gtag("consent", "update", { analytics_storage: "granted" })' not in consent_js:
+    fail("consent-js-accept")
+if 'gtag("consent", "update", { analytics_storage: "denied" })' not in consent_js:
+    fail("consent-js-reject")
+if "consent-accept" not in consent_js or "consent-decline" not in consent_js:
+    fail("consent-js-buttons")
+if "loadGa" in consent_js or "data-gtag-src" in consent_js or "createElement(\"script\")" in consent_js or "createElement('script')" in consent_js:
+    fail("consent-js-inject")
+if "ga-disable" in consent_js or "text/plain" in consent_js:
+    fail("consent-js-block")
+if re.search(r"ad_storage[^;\n]{0,80}granted", consent_js):
+    fail("consent-js-ads")
 if re.search(r"G-[A-Za-z0-9]{4,}", consent_js):
     fail("consent-js-hardcoded-id")
+EEA_PLUS = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
 
 files = [f for f in glob.glob(ROOT + "/**/*.html", recursive=True) if "/_build/" not in f]
 for f in files:
@@ -114,13 +125,24 @@ for f in files:
             fail(f"noindex {rel}")
         if "static.cloudflareinsights.com/beacon.min.js" not in raw:
             fail(f"nobeacon {rel}")
-        if 'id="ga4-loader"' not in raw or "https://www.googletagmanager.com/gtag/js" not in raw or "/assets/consent.js" not in raw:
+        head = raw.split("</head>", 1)[0]
+        src = f"https://www.googletagmanager.com/gtag/js?id={GA4_ID}"
+        if src not in head or "/assets/consent.js" not in raw:
             fail(f"noga4 {rel}")
-        if "'analytics_storage':'denied'" not in raw or "'ad_storage':'denied'" not in raw or "'ad_user_data':'denied'" not in raw or "'ad_personalization':'denied'" not in raw:
+        if "id=\"ga4-loader\"" in raw or "data-gtag-src" in raw or "ga-disable" in raw or 'type="text/plain"' in raw:
+            fail(f"ga4-gated {rel}")
+        region = re.search(r"'region':\[([^\]]+)\]", head)
+        codes = re.findall(r"'([A-Z]{2})'", region.group(1)) if region else []
+        if codes != EEA_PLUS:
+            fail(f"ga4-region {rel}")
+        denied_region = head.find("gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':")
+        granted = head.find("gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'})")
+        reject_upd = head.find("if(wspC==='denied'){gtag('consent','update',{'analytics_storage':'denied'});}")
+        accept_upd = head.find("else if(wspC==='granted'){gtag('consent','update',{'analytics_storage':'granted'});}")
+        config = head.find(f"gtag('config','{GA4_ID}')")
+        src_at = head.find(src)
+        if not (0 <= denied_region < granted < reject_upd < accept_upd < config < src_at):
             fail(f"noconsent {rel}")
-        attr = re.search(r'id="ga4-loader"[^>]*data-ga4-id="([^"]*)"', raw)
-        if not attr or attr.group(1) != GA4_ID:
-            fail(f"ga4-id-attr {rel}")
         if "Cookie settings" not in raw or 'id="cookie-settings"' not in raw:
             fail(f"nocookiesettings {rel}")
     else:
@@ -128,7 +150,7 @@ for f in files:
             fail(f"preview-missing-noindex {rel}")
         if "beacon.min.js" in raw:
             fail(f"preview-beacon {rel}")
-        if "ga4-loader" in raw or "googletagmanager.com" in raw or "/assets/consent.js" in raw:
+        if "ga4-loader" in raw or "googletagmanager.com" in raw or "/assets/consent.js" in raw or "wsp-consent" in raw:
             fail(f"preview-ga4 {rel}")
     title = html.unescape(re.search(r"<title>(.*?)</title>", raw).group(1))
     titles.setdefault(title, []).append(rel)
@@ -215,6 +237,10 @@ for s in STATES:
 priv = htmls.get("privacy/index.html", "")
 if "Google Analytics 4" not in priv or "Cloudflare Web Analytics" not in priv:
     fail("privacy-analytics")
+if "loads only after you accept" in priv or "is not loaded unless" in priv or "tag is not requested" in priv:
+    fail("privacy-gating")
+if "cookieless pings" not in priv or "opt-out add-on" not in priv:
+    fail("privacy-consent-mode")
 
 cname = os.path.join(ROOT, "CNAME")
 if not os.path.isfile(cname) or open(cname).read().strip() != "whichseniorplan.com":
