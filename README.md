@@ -12,7 +12,7 @@ v1 is built with `noindex` on every page. Root relative paths and the CNAME file
 
 ```
 python3 _build/build.py            # noindex, root paths, CNAME, no analytics beacon
-python3 _build/build.py --launch   # indexable, Cloudflare beacon, GA4 after consent
+python3 _build/build.py --launch   # indexable, Cloudflare beacon, GA4 consent mode
 python3 _build/check.py [--launch]
 python3 _build/legal_gate.py check
 ./deploy.sh [--launch]             # build + check + legal gate, does not push

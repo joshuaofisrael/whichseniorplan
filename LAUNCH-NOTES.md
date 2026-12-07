@@ -16,7 +16,7 @@ python3 _build/legal_gate.py check
 
 `./deploy.sh --launch` runs those three steps and does not push.
 
-`check.py --launch` exits 1 if `GA4_ID` is empty, or if any page is missing the Cloudflare Web Analytics beacon or the GA4 loader. The loader sets Consent Mode v2 defaults to denied (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`) and `assets/consent.js` requests the Google tag only after the visitor accepts. Cookie settings in the footer reopens that choice. With a real id, the three commands exit 0.
+`check.py --launch` exits 1 if `GA4_ID` is empty, or if any page is missing the Cloudflare Web Analytics beacon or the Google tag. The tag loads on every page. Consent Mode v2 denies analytics storage in the EEA, UK, and Switzerland, and grants it elsewhere. A stored Reject in `wsp-consent` sets analytics storage to denied before `gtag('config')`. Cookie settings in the footer reopens that choice. With a real id, the three commands exit 0.
 
 Root-relative paths and `CNAME` `whichseniorplan.com` do not change. Commit and push the generated launch build only after DNS answers for the apex.
 
@@ -41,7 +41,7 @@ In Namecheap Advanced DNS, remove the parking records, then:
 
 Set `GA4_ID` in `_build/build.py`, then run the exact launch command at the top of this file.
 
-That build removes `noindex`, keeps the Cloudflare Web Analytics beacon on every page, and adds Google Analytics 4 behind the consent banner. The privacy page names both tools.
+That build removes `noindex`, keeps the Cloudflare Web Analytics beacon on every page, and loads Google Analytics 4 on every page under Consent Mode v2. The privacy page names both tools.
 
 Then enforce HTTPS once the certificate is approved:
 
