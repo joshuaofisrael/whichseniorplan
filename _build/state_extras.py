@@ -18,11 +18,17 @@ add(
     "florida",
     title="Florida SHIP: Call SHINE at 1-800-963-5337",
     h1="Medicare help in Florida: SHINE and Medigap rules",
-    desc="Florida SHINE is 1-800-963-5337. Issue age Medigap rates, a 30 day free look, and the state Medicaid office.",
-    checked="20 Nov 2026",
-    modified="2026-11-20",
+    desc="Florida SHINE is 1-800-963-5337. Plus 1-800-MEDICARE, issue age Medigap rates, and a 30 day free look.",
+    checked="22 Dec 2026",
+    modified="2026-12-22",
     compare_html="""<aside class="compare" aria-label="Check another state"><p><strong>Check another state rule.</strong> [[/states/california/|California]] reopens Medigap around a birthday. [[/states/new-york/|New York]] takes applications all year. [[/states/texas/|Texas]] uses one 6 month window and still allows attained age rates. The federal clock is on [[/guides/medigap-open-enrollment/|Medigap open enrollment]].</p></aside>""",
     html="""
+<h2>Who to call: Florida and federal numbers, verified 22 Dec 2026</h2>
+<div class="tablewrap"><table class="stats"><tbody>
+<tr><th scope="row">Florida SHINE (free Medicare counseling)</th><td>1-800-963-5337, TTY 1-800-955-8770, listed on <a href="https://www.shiphelp.org/ships/florida/" rel="noopener" target="_blank">shiphelp.org</a> and <a href="http://www.floridashine.org/" rel="noopener" target="_blank">floridashine.org</a></td></tr>
+<tr><th scope="row">1-800-MEDICARE (federal, 24/7)</th><td>1-800-633-4227, TTY 1-877-486-2048, listed on <a href="https://www.medicare.gov/talk-to-someone" rel="noopener" target="_blank">medicare.gov</a></td></tr>
+</tbody></table></div>
+<p>Both numbers answer different questions. SHINE counselors are Florida's SHIP program; they are free, local, and do not sell insurance. 1-800-MEDICARE is the federal line for an eligibility, enrollment, or billing question tied to your own Medicare record. Neither number is a form on this site, and we do not collect a phone number to pass to an agent.</p>
 <h2>The Florida rule that changes the price later</h2>
 <p>Florida prices Medicare Supplement policies on issue age. The Florida Department of Financial Services says every Florida Medicare Supplement policy must be sold that way. The premium does not go up because the buyer gets older. A person who buys at 65 keeps the 65 year old rate for that policy. The rate can still change for inflation, for the whole class of claims, or because Medicare's own benefits change. It cannot be raised for one person because that person filed claims or got sicker. The Office of Insurance Regulation has to approve a class rate change before it takes effect, and the company must mail at least 45 days' notice.</p>
 <p>Switching companies resets the age. DFS uses this example: someone who bought at 65 and later moves to a new insurer is rated at the age on the new application, not at 65. That is the opposite of a state that lets a company use attained age and raise the premium on each birthday. [[/states/texas/|Texas]] still allows attained age policies. Florida does not.</p>
@@ -38,10 +44,12 @@ add(
     faqs=[
         ("Do Florida Medigap premiums rise on every birthday?", "Not for the policy you already have. The Department of Financial Services says Florida Medicare Supplement policies are sold on an issue age basis, so the rate is tied to the age at purchase. A class rate change can still be approved, and a new company can rate you at the age when you apply there."),
         ("Can someone under 65 buy Medigap in Florida?", "Yes. DFS says that since 1 Oct 2009, people who get Part A and Part B because of disability, including end stage renal disease, have 6 months to buy, and every company that sells these policies in Florida must offer them. The premium is higher until a new open enrollment at age 65."),
+        ("What is the Medicare phone number for Florida?", "Florida SHINE, the free counseling program, is 1-800-963-5337 (TTY 1-800-955-8770). For a federal Medicare account question, call 1-800-MEDICARE at 1-800-633-4227 (TTY 1-877-486-2048), 24 hours a day, 7 days a week. Both numbers were verified on 22 Dec 2026."),
     ],
     sources=[
         ("Medicare Supplement Insurance Overview, Florida Department of Financial Services", "https://www.myfloridacfo.com/division/consumers/understanding-insurance/medicare-supplement-insurance-overview"),
         ("Compare Medigap plan benefits", "https://www.medicare.gov/health-drug-plans/medigap/basics/compare-plan-benefits"),
+        ("Contact Medicare, 1-800-MEDICARE", "https://www.medicare.gov/talk-to-someone"),
     ],
     next_reads=READS,
 )
