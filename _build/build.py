@@ -251,7 +251,7 @@ def guides_index():
         ("Drugs", [4, 15]),
         ("Deadlines", [5, 6, 7, 8, 9, 10]),
         ("Costs and help", [11, 22, 23, 12, 13, 14, 16, 17]),
-        ("Comparing", [18]),
+        ("Comparing", [18, 25]),
         ("Programs and benefits", [20, 21]),
     ]
     # indexes into GUIDES must match add() order
@@ -263,7 +263,7 @@ def guides_index():
         ("Which guide should I read first?", "Start with Original Medicare or Medicare Advantage, then open the deadline or the cost that applies to you."),
         ("How many national guides are here?", f"{len(GUIDES)} explainers on the federal rules, plus a page for each state and the District of Columbia."),
     ]
-    GUIDES_INDEX_UPDATED = "2026-11-21"
+    GUIDES_INDEX_UPDATED = "2026-12-22"
     body = f'<article class="prose"><h1>Guides</h1>{byline(GUIDES_INDEX_UPDATED)}{notice()}<p>{len(GUIDES)} explainers on the federal rules, plus a page for each state and the District of Columbia. Start with the choice between Original Medicare and Medicare Advantage, then open the deadline or the cost that applies to you. The <a href="{u("/guides/medicare-costs-2027/")}">2027 Medicare costs</a> page has the new Part A and Part B amounts from CMS. Income brackets that raise those premiums are on the <a href="{u("/guides/irmaa-brackets-2027/")}">2027 IRMAA</a> page. The <a href="{u("/guides/medigap-guaranteed-issue-rights/")}">guaranteed issue</a> page lists when a company must sell a Medigap policy, and the <a href="{u("/guides/medicare-savings-programs/")}">savings program</a> page has the 2026 income limits Medicare.gov still prints.</p>{"".join(blocks)}<p><a href="{u("/states/")}">State contacts</a> · <a href="{u("/guides/how-to-compare-plans/")}">How to compare plans</a></p>{faq_block(faqs)}</article>'
     desc = "Plain English guides to Medicare plan choices, deadlines, Medigap letters, Part D, PACE, and state help lines."
     write("/guides/", page("/guides/", "Which Medicare Guide Should I Read?", desc, body,
@@ -404,7 +404,7 @@ def home():
 {faq_block(faqs)}'''
     write("/", page("/", "Which Senior Health Plan Should I Pick?",
                     "Which senior health plan should you look at? Plain English guides to Original Medicare, Advantage, Medigap, Part D, and free counseling.",
-                    body, faq_ld(faqs), lastmod="2026-11-21"))
+                    body, faq_ld(faqs), lastmod="2026-12-22"))
 
 def simple(path, title, desc, h1, inner, legal=False, modified=None):
     body = f'<article class="prose"><h1>{E(h1)}</h1>{inner}</article>'

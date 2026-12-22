@@ -1,0 +1,63 @@
+"""Per-state Medicare Advantage and Part D plan counts for 2027.
+
+Source: CMS, "2027 Medicare Advantage & Part D Landscape State-by-State Fact
+Sheets," published 28 Sep 2026, read 22 Dec 2026.
+https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Each tuple is (slug, label, ma_plans_2027, ma_plans_2026, ma_premium_2026,
+ma_premium_2027, partd_plans_2027). A None premium means the CMS sheet for that
+state has no Medicare Advantage section (Alaska has 0 MA plans for 2027).
+"""
+
+MA_LANDSCAPE_2027 = [
+    ('alabama', 'Alabama', '113', '98', '11.25', '7.76', '11'),
+    ('alaska', 'Alaska', '0', None, None, None, '9'),
+    ('arizona', 'Arizona', '148', '133', '4.47', '2.81', '9'),
+    ('arkansas', 'Arkansas', '84', '91', '2.12', '1.47', '11'),
+    ('california', 'California', '394', '402', '13.77', '14.12', '10'),
+    ('colorado', 'Colorado', '104', '107', '11.67', '9.10', '8'),
+    ('connecticut', 'Connecticut', '48', '47', '16.89', '25.31', '10'),
+    ('delaware', 'Delaware', '38', '37', '15.69', '14.33', '9'),
+    ('district-of-columbia', 'District of Columbia', '15', '20', '26.28', '16.91', '9'),
+    ('florida', 'Florida', '560', '611', '1.83', '2.13', '11'),
+    ('georgia', 'Georgia', '161', '166', '6.55', '2.99', '9'),
+    ('hawaii', 'Hawaii', '46', '44', '53.44', '53.04', '8'),
+    ('idaho', 'Idaho', '44', '48', '27.81', '37.93', '8'),
+    ('illinois', 'Illinois', '136', '157', '8.49', '7.11', '10'),
+    ('indiana', 'Indiana', '140', '127', '13.22', '9.27', '8'),
+    ('iowa', 'Iowa', '64', '63', '13.20', '11.21', '9'),
+    ('kansas', 'Kansas', '80', '87', '9.78', '5.90', '12'),
+    ('kentucky', 'Kentucky', '123', '114', '10.02', '4.90', '8'),
+    ('louisiana', 'Louisiana', '124', '111', '12.51', '6.71', '8'),
+    ('maine', 'Maine', '50', '52', '18.16', '22.07', '8'),
+    ('maryland', 'Maryland', '47', '63', '23.39', '23.82', '9'),
+    ('massachusetts', 'Massachusetts', '97', '103', '36.19', '37.80', '10'),
+    ('michigan', 'Michigan', '181', '192', '14.88', '16.21', '11'),
+    ('minnesota', 'Minnesota', '53', '68', '69.11', '59.40', '9'),
+    ('mississippi', 'Mississippi', '102', '93', '11.18', '4.08', '9'),
+    ('missouri', 'Missouri', '174', '157', '8.19', '4.24', '9'),
+    ('montana', 'Montana', '23', '32', '18.48', '16.12', '9'),
+    ('nebraska', 'Nebraska', '48', '50', '20.65', '14.14', '9'),
+    ('nevada', 'Nevada', '98', '105', '1.09', '0.56', '9'),
+    ('new-hampshire', 'New Hampshire', '20', '19', '13.79', '17.18', '8'),
+    ('new-jersey', 'New Jersey', '72', '85', '23.37', '20.09', '11'),
+    ('new-mexico', 'New Mexico', '61', '73', '3.41', '4.58', '10'),
+    ('new-york', 'New York', '227', '218', '36.19', '30.79', '9'),
+    ('north-carolina', 'North Carolina', '179', '175', '12.49', '6.19', '11'),
+    ('north-dakota', 'North Dakota', '17', '21', '46.26', '41.44', '9'),
+    ('ohio', 'Ohio', '180', '212', '12.12', '9.00', '9'),
+    ('oklahoma', 'Oklahoma', '81', '82', '11.75', '8.06', '9'),
+    ('oregon', 'Oregon', '100', '101', '25.15', '26.30', '8'),
+    ('pennsylvania', 'Pennsylvania', '338', '332', '21.75', '20.07', '8'),
+    ('rhode-island', 'Rhode Island', '22', '23', '34.50', '37.64', '10'),
+    ('south-carolina', 'South Carolina', '97', '95', '9.39', '3.98', '8'),
+    ('south-dakota', 'South Dakota', '22', '19', '54.87', '56.04', '9'),
+    ('tennessee', 'Tennessee', '155', '132', '12.52', '11.73', '11'),
+    ('texas', 'Texas', '421', '423', '3.94', '4.27', '10'),
+    ('utah', 'Utah', '51', '55', '9.59', '9.16', '8'),
+    ('vermont', 'Vermont', '5', '3', '0', '7.79', '10'),
+    ('virginia', 'Virginia', '148', '143', '8.80', '6.67', '9'),
+    ('washington', 'Washington', '120', '126', '17.39', '22.75', '8'),
+    ('west-virginia', 'West Virginia', '70', '69', '13.21', '15.36', '8'),
+    ('wisconsin', 'Wisconsin', '103', '107', '19.38', '19.67', '8'),
+    ('wyoming', 'Wyoming', '8', '14', '45.91', '69.23', '9'),
+]

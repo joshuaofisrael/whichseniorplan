@@ -1,9 +1,21 @@
 """National explainers. Internal links are [[/path/|label]]. Facts are from pages checked 16 Nov 2026."""
 
+from ma_landscape_2027 import MA_LANDSCAPE_2027
+
 GUIDES = []
 
 def add(**kw):
     GUIDES.append(kw)
+
+def _ma_landscape_rows():
+    rows = []
+    for slug, label, ma27, ma26, p26, p27, pd27 in MA_LANDSCAPE_2027:
+        premium_cell = f"${p27} (${p26} in 2026)" if p27 is not None else "No MA section on the CMS sheet"
+        rows.append(
+            f'<tr><th scope="row">[[/states/{slug}/|{label}]]</th>'
+            f'<td>{ma27}</td><td>{premium_cell}</td><td>{pd27}</td></tr>'
+        )
+    return "".join(rows)
 
 add(
 path="/guides/original-medicare-vs-medicare-advantage/",
@@ -69,12 +81,12 @@ path="/guides/medicare-advantage/",
 title="What Medicare Advantage Is | Which Senior Plan",
 h1="What Medicare Advantage is",
 desc="Medicare Advantage is a private plan that delivers Part A and Part B, often with drugs. Networks, premiums, and the yearly cap.",
-modified="2026-11-18",
-checked="18 Nov 2026",
+modified="2026-12-22",
+checked="22 Dec 2026",
 body="""
 <div class="answer"><p><strong>Short version:</strong> Medicare Advantage is private health coverage that Medicare has approved. It provides your Part A and Part B benefits. Most plans include drug coverage. You must keep paying the Part B premium. Plan premiums, networks, and copays are not set on this site.</p></div>
 <p>Medicare.gov calls these plans Part C. They are an alternative to Original Medicare for health and drug needs. The plan may require you to use doctors in its network and to get approval before some services or drugs. Out of pocket costs usually differ from Original Medicare. Plans have a yearly limit on what you pay for covered health services. After you hit that limit, the plan pays 100 percent of those covered services for the rest of the year. Some plans also lower the Part B premium a member pays, a feature Medicare.gov calls a Part B premium reduction and that ads sometimes call a [[/guides/medicare-give-back-benefit/|give back benefit]]; it is part of the plan, not a separate check.</p>
-<p>Most plans offer extra benefits that Original Medicare does not cover, such as some vision, hearing, and dental care. Extras, premiums, and rules differ by plan and by county. We do not publish company names, star ratings, or premiums, because those change and we will not invent them. Compare plans on Medicare.gov or with a [[/guides/ship-counseling/|SHIP counselor]].</p>
+<p>Most plans offer extra benefits that Original Medicare does not cover, such as some vision, hearing, and dental care. Extras, premiums, and rules differ by plan and by county. We do not publish company names, star ratings, or premiums, because those change and we will not invent them. Compare plans on Medicare.gov or with a [[/guides/ship-counseling/|SHIP counselor]]. CMS publishes how many plans are filed for 2027 in each state on our [[/guides/medicare-advantage-plans-by-state-2027/|2027 plan count by state]] page, though the real list for your address is always narrower than the state total.</p>
 <p>You generally need both Part A and Part B to join a Medicare Advantage plan. You can join during your [[/guides/initial-enrollment-period/|Initial Enrollment Period]], the [[/guides/open-enrollment/|fall open enrollment]] from October 15 through December 7, or a special enrollment period if you qualify. If you are already in a Medicare Advantage plan, you also have the [[/guides/medicare-advantage-open-enrollment/|Medicare Advantage open enrollment period]] from January 1 through March 31.</p>
 <p>A Medigap policy is for Original Medicare. Medicare.gov says you can buy Medigap only if you have Original Medicare. Do not assume a Medigap letter works inside an Advantage plan.</p>
 """,
@@ -88,7 +100,7 @@ sources=[
 ("Joining a plan", "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan"),
 ("What does Medicare cost?", "https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/what-does-medicare-cost"),
 ],
-related=[("/guides/original-medicare-vs-medicare-advantage/", "Compare the two paths"), ("/guides/how-to-compare-plans/", "How to compare"), ("/states/", "Your state")],
+related=[("/guides/original-medicare-vs-medicare-advantage/", "Compare the two paths"), ("/guides/how-to-compare-plans/", "How to compare"), ("/guides/medicare-advantage-plans-by-state-2027/", "2027 plan counts by state"), ("/states/", "Your state")],
 )
 
 add(
@@ -1083,5 +1095,50 @@ next_reads=[
 ("/guides/medigap-plan-letters/", "Which letters the guide is talking about", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
 ("/guides/medicare-advantage-open-enrollment/", "The January switch is not automatically a trial right", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
 ("/guides/ship-counseling/", "Ask SHIP before you rely on a row", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+],
+)
+
+add(
+path="/guides/medicare-advantage-plans-by-state-2027/",
+title="2027 Medicare Advantage Plans by State, From CMS",
+h1="Medicare Advantage plans by state in 2027",
+desc="CMS counts of 2027 Medicare Advantage plans and the average premium change for every state, with a link to Plan Finder.",
+published="2026-12-22",
+checked="22 Dec 2026",
+image=COST_THUMB,
+image_alt=COST_THUMB_ALT,
+image_caption="AI-generated thumbnail for this 2027 Medicare Advantage landscape guide.",
+compare_html='<aside class="compare" aria-label="Check your own county"><p><strong>This table is by state. Your plan list is by county.</strong> Two counties in the same state can have very different numbers. Run your ZIP code on the <a href="https://www.medicare.gov/plan-compare/?lang=en&amp;year=2027" rel="noopener" target="_blank">Medicare Plan Finder for 2027</a> for the list where you actually live, or see the [[/guides/medicare-costs-2027/|2027 Part A and Part B amounts]] that apply everywhere.</p></aside>',
+body="""
+<div class="answer"><p><strong>Short version:</strong> CMS published state-by-state 2027 Medicare Advantage numbers on 28 Sep 2026. Nationally, about 5,532 MA plans are expected to be available in 2027, close to the 5,553 plans in 2026, and CMS says more than 99 percent of people with Medicare will have access to at least one MA plan, with 97 percent having 10 or more choices. The table below is CMS's state count and average premium change, not a county level list. Medicare Advantage plans are approved county by county, so your own ZIP code can show a shorter or longer list than your state's total.</p></div>
+<p>CMS's state fact sheets pair each state's plan count with an average monthly MA plan premium for people with Medicare in that state, comparing 2026 to 2027. A lower average does not mean every plan got cheaper. It is a state average across all MA plans, including many with a $0 premium beyond the standard [[/guides/medicare-costs-2027/|2027 Part B premium]] everyone already pays. CMS reports that figure alongside the state's plan count and its stand-alone Part D plan count, which this table also carries over so you can see both numbers from the same fact sheet in one place.</p>
+<h2>How to check the 2027 plans where you actually live</h2>
+<p>The state totals below are a starting point, not a shopping list. To see the real options for your address, open the <a href="https://www.medicare.gov/plan-compare/?lang=en&amp;year=2027" rel="noopener" target="_blank">Medicare Plan Finder</a>, enter your ZIP code, and choose Medicare Advantage Plan as the plan type. The tool was updated with 2027 information by October 1, 2026, Medicare.gov says, and it lets you add your drugs and pharmacy so the list sorts by your own estimated cost. A plan with the most premium relief is not automatically the one with the network or the drug formulary you need. This site does not rank plans or tell you which one to pick. A free [[/guides/ship-counseling/|SHIP counselor]] can run the same search with you and explain a Summary of Benefits line by line.</p>
+<!--NEXT_READS-->
+<h2>2027 Medicare Advantage plans by state, from CMS</h2>
+<div class="tablewrap"><table class="list"><thead><tr><th scope="col">State</th><th scope="col">MA plans, 2027</th><th scope="col">Average MA premium, 2027</th><th scope="col">Stand-alone Part D plans, 2027</th></tr></thead><tbody>
+""" + _ma_landscape_rows() + """
+</tbody></table></div>
+<p class="note">Figures are CMS's own count for each state and the District of Columbia from the 2027 Medicare Advantage and Part D landscape state fact sheets, published 28 Sep 2026 and read 22 Dec 2026. Puerto Rico and the other territories are not on this table; CMS gives them a separate fact sheet. Alaska has had few or no Medicare Advantage plans for general enrollment in recent years, and the CMS sheet for Alaska has no Medicare Advantage section for 2027, which is why that row shows 0 and no premium.</p>
+<h2>Why a state count is not a personal answer</h2>
+<p>CMS approves Medicare Advantage plans by county, not by state, so a state's total is the sum of plans spread unevenly across its counties. A state with a large total can still have a county with very few options, and a state with a small total can still cover every resident with at least one plan. CMS's national figures back that up: more than 99 percent of people with Medicare have access to at least one MA plan, even though the number of plans on offer in a specific county varies widely. That is also why this page does not print a county by county breakdown. CMS's own Plan Finder, keyed to your ZIP code, is built to answer that question, and this site is not going to approximate a county list CMS has not published here.</p>
+<p>The guide to [[/guides/original-medicare-vs-medicare-advantage/|Original Medicare or Medicare Advantage]] explains the structural difference between the two paths before you start counting plans. [[/guides/how-to-compare-plans/|How to compare plans]] walks through the Plan Finder screens. If a plan premium lowers your Part B cost, that specific feature, not the state count here, is explained on the [[/guides/medicare-give-back-benefit/|Part B give back]] page.</p>
+""",
+faqs=[
+("How many Medicare Advantage plans are available in 2027?", "CMS projects about 5,532 MA plans nationally in 2027, down slightly from 5,553 in 2026. The exact number sold where you live depends on your county, not just your state, so check the Medicare Plan Finder for your ZIP code."),
+("Does every state have Medicare Advantage plans in 2027?", "Nearly every state does. CMS's 2027 fact sheet for Alaska has no Medicare Advantage section, and Alaska has had few or no MA plans available for general enrollment in recent years. Every other state and the District of Columbia has at least one MA plan for 2027 on the CMS fact sheets."),
+("Is a state with more plans a better deal?", "Not necessarily. CMS's count is how many plans filed to sell coverage, not how good any one of them is. Compare the actual benefits, network, and drug coverage for plans sold in your county on the Medicare Plan Finder, or ask a SHIP counselor to go through a specific plan with you."),
+],
+sources=[
+("Medicare Advantage and Medicare Prescription Drug Programs Expected to Remain Stable in 2027, CMS press release", "https://www.cms.gov/newsroom/press-releases/medicare-advantage-medicare-prescription-drug-programs-expected-remain-stable-2027"),
+("2027 Medicare Advantage and Part D Landscape, State-by-State Fact Sheets, CMS", "https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf"),
+("Find a Medicare plan, Medicare Plan Finder for 2027", "https://www.medicare.gov/plan-compare/?lang=en&year=2027"),
+],
+related=[("/guides/original-medicare-vs-medicare-advantage/", "Original Medicare or Medicare Advantage"), ("/guides/medicare-advantage/", "What Medicare Advantage is"), ("/guides/how-to-compare-plans/", "How to compare plans"), ("/states/", "Your state page")],
+next_reads=[
+("/guides/original-medicare-vs-medicare-advantage/", "Original Medicare or Medicare Advantage, the structural difference", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+("/guides/medicare-advantage/", "What Medicare Advantage is and how it works", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+("/guides/how-to-compare-plans/", "How to compare plans on the Medicare Plan Finder", COST_THUMB_SM, COST_THUMB_ALT),
+("/guides/medicare-give-back-benefit/", "The Part B give back some Advantage plans offer", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
 ],
 )
