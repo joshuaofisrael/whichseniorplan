@@ -113,6 +113,42 @@ add(
 )
 
 add(
+    "district-of-columbia",
+    title="DC Medicare Phone Number: SHIP Is 202-727-8370",
+    h1="Medicare help in DC: SHIP, 1-800-MEDICARE, and Medigap rules",
+    desc="DC SHIP is 202-727-8370. Plus 1-800-MEDICARE, the District's 6 month Medigap window, and who regulates what.",
+    checked="22 Dec 2026",
+    modified="2026-12-22",
+    compare_html="""<aside class="compare" aria-label="Check another jurisdiction"><p><strong>Check another jurisdiction's rule.</strong> [[/states/florida/|Florida]] prices Medigap on issue age. [[/states/new-york/|New York]] takes Medigap applications all year. [[/states/california/|California]] adds a birthday window. The District uses the plain federal 6 month window, described on [[/guides/medigap-open-enrollment/|Medigap open enrollment]].</p></aside>""",
+    html="""
+<h2>Who to call in DC, verified 22 Dec 2026</h2>
+<div class="tablewrap"><table class="stats"><tbody>
+<tr><th scope="row">DC SHIP (free Medicare counseling)</th><td>(202) 727-8370, TTY 711, listed on <a href="https://dacl.dc.gov/service/health-insurance-counseling" rel="noopener" target="_blank">dacl.dc.gov</a> and <a href="https://www.shiphelp.org/ships/district-of-columbia/" rel="noopener" target="_blank">shiphelp.org</a></td></tr>
+<tr><th scope="row">1-800-MEDICARE (federal, 24/7)</th><td>1-800-633-4227, TTY 1-877-486-2048, listed on <a href="https://www.medicare.gov/talk-to-someone" rel="noopener" target="_blank">medicare.gov</a></td></tr>
+</tbody></table></div>
+<p>The DC State Health Insurance Assistance Program, inside the Department of Aging and Community Living, answers Medicare questions one on one, in English or with an interpreter, at 250 E Street SW. Its listed office hours are Monday, Tuesday, Wednesday, and Friday from 9 a.m. to 3 p.m., and Thursday from 9 a.m. to 2 p.m. Counselors do not sell insurance. For a federal account question, such as a lost Medicare card or a question about your own enrollment record, 1-800-MEDICARE is the line Medicare.gov lists, open around the clock.</p>
+<h2>Who actually regulates Medigap in the District</h2>
+<p>The DC Department of Insurance, Securities and Banking, DISB, says plainly on its own consumer page that it does not regulate Medicare health benefits or Medigap policies themselves. Those are a federal program, run by CMS. What DISB does regulate is the insurance companies that sell Medicare Advantage, Part D, and Medigap policies in the District, which is a narrower job than setting Medicare's own rules. If a DC resident has a complaint about how a company sold or administered a policy, DISB is the office that can look at the company's conduct.</p>
+<h2>The District's own Medigap open enrollment window</h2>
+<p>The District still writes its own minimum standards for the Medigap policies DISB-regulated companies sell here. D.C. Code section 31-3703 sets a cap on pre existing condition waiting periods: a Medicare supplement policy cannot exclude or limit benefits for a loss more than 6 months after the policy's effective date because of a pre existing condition, and it cannot define that condition more strictly than one a physician treated or recommended treatment for in the 6 months before the policy started. The implementing rule, Title 26-A, Chapter 26-A22 of the District of Columbia Municipal Regulations, sets the enrollment window itself. Section 2210 protects an application submitted before or during the 6 month period that starts the first day of the first month someone is both 65 or older and enrolled in Part B, during which a company cannot deny, condition, or price a policy by health status, and it has to offer every policy it currently sells to a qualifying applicant without regard to age. Section 2209 covers guaranteed issue rights for people who lose other coverage, which this site treats the same way as the federal guaranteed issue list on our [[/guides/medigap-guaranteed-issue-rights/|guaranteed issue guide]].</p>
+<p>The District is not on the list CMS prints of states that require a company to sell Medigap to someone under 65. That means the plain federal rule applies here: a company does not have to sell to an applicant under 65 because of disability or end stage renal disease, though a company may choose to anyway. There is also no DC birthday rule and no year round open enrollment the way [[/states/new-york/|New York]] runs one. The one guaranteed window is the 6 months tied to turning 65 and enrolling in Part B, the same clock described on [[/guides/medigap-open-enrollment/|our national open enrollment guide]].</p>
+""",
+    faqs=[
+        ("What is the Medicare phone number for DC?", "DC SHIP, the free counseling program, is (202) 727-8370 (TTY 711). For a federal Medicare account question, call 1-800-MEDICARE at 1-800-633-4227 (TTY 1-877-486-2048), 24 hours a day, 7 days a week. Both numbers were verified on 22 Dec 2026."),
+        ("Does DC have a Medigap birthday rule like California?", "No. The District's Medigap open enrollment is the standard federal 6 month window tied to turning 65 and enrolling in Part B, under Title 26-A, Chapter 26-A22, Section 2210 of the DC Municipal Regulations. There is no annual birthday window and no year round enrollment the way some other states run one."),
+        ("Does DISB regulate Medicare itself?", "No. DISB's own consumer page says it does not regulate Medicare health benefits or Medigap policies, which are federal programs run by CMS. DISB regulates the insurance companies that sell Medicare Advantage, Part D, and Medigap policies in the District."),
+    ],
+    sources=[
+        ("Health Insurance Counseling (DC SHIP), DC Department of Aging and Community Living", "https://dacl.dc.gov/service/health-insurance-counseling"),
+        ("Contact Medicare, 1-800-MEDICARE", "https://www.medicare.gov/talk-to-someone"),
+        ("Do You Know Your Health Insurance Rights?, DC Department of Insurance, Securities and Banking", "https://disb.dc.gov/page/do-you-know-your-health-insurance-rights"),
+        ("D.C. Code section 31-3703, Standards for policy provisions", "https://code.dccouncil.gov/us/dc/council/code/sections/31-3703"),
+        ("Title 26-A DCMR, Chapter 26-A22, Medicare Supplement Insurance Minimum Standards", "https://dcrules.elaws.us/dcmr/t26_subt26-a_ch26-a22"),
+    ],
+    next_reads=READS,
+)
+
+add(
     "texas",
     title="Texas Medigap Window Is 6 Months Once",
     h1="Medicare help in Texas: one Medigap window, two under 65 rules",

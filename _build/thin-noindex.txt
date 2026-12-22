@@ -7,7 +7,6 @@ states/arkansas
 states/colorado
 states/connecticut
 states/delaware
-states/district-of-columbia
 states/georgia
 states/idaho
 states/illinois
