@@ -1,0 +1,57 @@
+state,enrolled,ma_plans_2026,ma_plans_2027,ma_avg_premium_2026,ma_avg_premium_2027,pct_access_ma,pct_access_zero_premium_ma,standalone_part_d_plans_2027,lowest_part_d_premium_2027,pct_part_d_extra_help,source
+Alabama,"1,142,885",98,113,11.25,7.76,100,100,11,5.30,28.45,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Alaska,"124,028",,,,,,,9,5.30,25.59,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+American Samoa,"3,985",,,,,,,1,10.30,89.62,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Arizona,"1,560,534",133,148,4.47,2.81,100,100,9,5.30,22.48,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Arkansas,"692,771",91,84,2.12,1.47,100,100,11,5.30,28.79,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+California,"7,243,867",402,394,13.77,14.12,99.64,99.64,10,5.30,32.27,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Colorado,"1,089,448",107,104,11.67,9.10,100,96.50,8,5.30,18.20,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Connecticut,"783,973",47,48,16.89,25.31,100,100,10,13.30,32.38,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Delaware,"258,215",37,38,15.69,14.33,100,100,9,5.30,18.06,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+District of Columbia,"97,782",20,15,26.28,16.91,100,100,9,5.30,51.79,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Florida,"5,334,437",611,560,1.83,2.13,100,100,11,5.30,23.50,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Georgia,"2,029,629",166,161,6.55,2.99,100,100,9,5.30,27.75,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Guam,"21,034",,,,,,,1,10.30,7.91,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Hawaii,"316,532",44,46,53.44,53.04,100,100,8,10.30,23.63,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Idaho,"416,679",48,44,27.81,37.93,100,100,8,5.30,18.17,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Illinois,"2,487,731",157,136,8.49,7.11,100,100,10,5.30,23.18,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Indiana,"1,426,351",127,140,13.22,9.27,100,100,8,5.30,22.59,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Iowa,"709,170",63,64,13.20,11.21,100,100,9,5.30,16.87,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Kansas,"609,353",87,80,9.78,5.90,100,100,12,5.30,17.19,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Kentucky,"1,010,021",114,123,10.02,4.90,100,100,8,5.30,27.09,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Louisiana,"966,602",111,124,12.51,6.71,100,100,8,5.30,32.15,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Maine,"390,974",52,50,18.16,22.07,100,100,8,5.30,34.06,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Maryland,"1,199,172",63,47,23.39,23.82,100,100,9,5.30,22.74,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Massachusetts,"1,516,549",103,97,36.19,37.80,100,100,10,13.30,32.08,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Michigan,"2,324,309",192,181,14.88,16.21,100,100,11,5.30,20.48,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Minnesota,"1,206,148",68,53,69.11,59.40,100,96.58,9,5.30,16.44,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Mississippi,"657,224",93,102,11.18,4.08,100,100,9,5.30,35.24,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Missouri,"1,371,496",157,174,8.19,4.24,100,100,9,5.30,21.16,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Montana,"272,554",32,23,18.48,16.12,94.80,94.80,9,5.30,16.15,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Nebraska,"398,932",50,48,20.65,14.14,100,97.69,9,5.30,16.70,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Nevada,"629,551",105,98,1.09,0.56,99.08,99.08,9,5.30,21.52,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+New Hampshire,"361,149",19,20,13.79,17.18,96.95,91.62,8,5.30,14.70,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+New Jersey,"1,842,581",85,72,23.37,20.09,100,100,11,5.30,19.42,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+New Mexico,"476,263",73,61,3.41,4.58,100,100,10,5.30,35.08,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+New York,"4,054,716",218,227,36.19,30.79,100,100,9,37.30,37.43,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+North Carolina,"2,322,851",175,179,12.49,6.19,100,100,11,5.30,22.87,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+North Dakota,"154,162",21,17,46.26,41.44,91.66,72.81,9,5.30,15.22,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Northern Mariana Islands,"4,035",,,,,,,1,10.30,88.94,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Ohio,"2,630,753",212,180,12.12,9.00,100,100,9,5.30,22.08,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Oklahoma,"829,592",82,81,11.75,8.06,100,100,9,5.30,24.53,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Oregon,"972,585",101,100,25.15,26.30,96.90,94.63,8,5.30,23.91,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Pennsylvania,"3,037,586",332,338,21.75,20.07,100,100,8,5.30,22.01,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Puerto Rico,"784,978",63,63,0.02,0,100,100,3,9.30,1.81,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Rhode Island,"252,591",23,22,34.50,37.64,100,100,10,13.30,25.86,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+South Carolina,"1,285,904",95,97,9.39,3.98,100,100,8,5.30,21.99,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+South Dakota,"206,509",19,22,54.87,56.04,93.41,90.09,9,5.30,15.65,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Tennessee,"1,528,522",132,155,12.52,11.73,100,100,11,5.30,23.30,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Texas,"5,017,127",423,421,3.94,4.27,100,100,10,5.30,23.31,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Utah,"490,235",55,51,9.59,9.16,100,99.79,8,5.30,13.60,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Vermont,"170,636",3,5,0,7.79,35.63,35.63,10,13.30,25.79,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Virgin Islands,"21,093",,,,,,,1,106.30,4.38,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Virginia,"1,756,307",143,148,8.80,6.67,100,100,9,5.30,20.92,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Washington,"1,583,566",126,120,17.39,22.75,100,100,8,5.30,21.37,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+West Virginia,"457,400",69,70,13.21,15.36,100,100,8,5.30,27.70,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Wisconsin,"1,373,621",107,103,19.38,19.67,100,100,8,5.30,18.23,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
+Wyoming,"133,246",14,8,45.91,69.23,100,100,9,5.30,15.10,https://www.cms.gov/files/document/2027-medicare-advantage-part-d-landscape-state-state-fact-sheets.pdf
