@@ -64,7 +64,7 @@ Check `curl -sI https://whichseniorplan.com/` and `curl -s https://whichseniorpl
 - No private plan names, star ratings, or premiums.
 - Extra Help copays labeled 2027 on Medicare.gov are not copied onto the 2026 pages.
 - Alaska and Hawaii Medicare Savings Program income limits are described as slightly higher. The higher dollar amounts were not printed on the federal table we read.
-- State Medigap extras (birthday rules, under 65 sale requirements, rating method) are not listed, except the Massachusetts, Minnesota, and Wisconsin designs published on Medicare.gov.
+- State Medigap extras (birthday rules, under 65 sale requirements, and related switch rights) are summarized on each /states/ page from the NAIC chart dated 11 May 2026, plus primary state pages where we already had them (California, Delaware, Florida, Idaho, Maryland, New York, Oklahoma, Texas, Washington). Rating method detail beyond Florida issue age and New York community rating is still limited.
 - No confirmed insurance department homepage for Alaska, Arizona, Kansas, Louisiana, Massachusetts, Minnesota, Missouri, New Hampshire, New Mexico, or New York. Those pages say so instead of guessing a URL.
 - Medicaid agency names are the ones Medicaid.gov prints. A consumer brand can differ (Oregon is listed as OregONEligibility; Tennessee is listed as the Department of Health).
 - Territories are not separate pages. Puerto Rico Part B signup and the Extra Help exclusion for the territories are noted on the national pages.
