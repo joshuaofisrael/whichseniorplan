@@ -10,17 +10,21 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from guides import GUIDES
 from state_extras import EXTRAS
+from medigap_rules import NAIC_CHART, rule_for
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAUNCH = "--launch" in sys.argv  # single flag: False until whichseniorplan.com is live
 BASE = "https://whichseniorplan.com/"
 BRAND = "Which Senior Plan"
 PUBLISHED = "2026-11-16"
 CHECKED = "16 Nov 2026"
+STATE_CHECKED = "31 Dec 2026"
+STATE_MODIFIED = "2026-12-31"
 INDEXNOW_KEY = "c641d3cb68a0047708c9064020aa6977"
 CF_BEACON_TOKEN = "eac63f2b5dbc4539a2d95249baab6472"
 GA4_ID = "G-F440SDE14K"  # Owner pastes a G-XXXXXXXXXX measurement id. Empty fails the launch check.
 ADSENSE_PUB = "ca-pub-5681559774142917"
 LEGAL_LINE = "© 2026 Joshua Israel Ventures LLC. All rights reserved. Which Senior Plan is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company."
+AGENT_LINE = "Which Senior Plan is not a licensed insurance agent or broker, does not sell or enroll anyone in plans, and does not receive compensation from insurers, agents or brokers for referrals."
 E = html.escape
 STATES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "states.json"), encoding="utf-8"))
 PAGES = []
@@ -129,6 +133,7 @@ def page(path, title, desc, body, jsonld=None, crumbs=None, noindex=False, legal
 <header class="site"><div class="wrap"><a class="brand" href="{u("/")}"><span class="mark">{LOGO}</span><span>{BRAND}</span></a><nav class="main" aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">{crumbs_html(crumbs)}{body}</main>
 <footer class="site"><div class="wrap"><p><strong>{BRAND}</strong> explains senior health plan choices in plain English, using public federal and state pages. We are not affiliated with or endorsed by the U.S. government or the federal Medicare program. We do not sell plans.</p>
+<p>{AGENT_LINE}</p>
 <p class="flinks"><a href="{u("/about/")}">About</a> | <a href="{u("/editorial-policy/")}">Editorial and sources</a> | <a href="{u("/image-policy/")}">Image policy</a> | <a href="{u("/terms/")}">Terms of use</a> | <a href="{u("/privacy/")}">Privacy</a> | <a href="{u("/disclaimer/")}">Disclaimer</a> | <a href="{u("/ad-disclosure/")}">Advertising disclosure</a> | <a href="{u("/copyright/")}">Copyright and DMCA</a> | <a href="{u("/contact/")}">Contact</a> | {cookie}</p>
 {legal_html}</div></footer>
 <script src="{u("/assets/site.js")}?v=1" defer></script>{consent}{beacon}
@@ -280,19 +285,61 @@ def medigap_note(s):
         return f"""<p>Wisconsin does not sell the usual 10 letters as the base policy. Medicare.gov says there is one Medigap plan, and companies may add riders such as the Part A deductible, extra home health visits, the Part B deductible, Part B excess charges, and foreign travel. Cost sharing plans similar to Plan K and Plan L are available, and so is a high deductible option. The state insurance department is the place to ask which riders a company sells.</p>"""
     return f"""<p>In {E(name)}, Medigap policies use the standardized letters Medicare.gov publishes for most states: A, B, C, D, F, G, K, L, M, and N. The same letter has the same basic benefits at every company. The premium is not standardized, and this page does not list premiums or company names.</p>"""
 
+def help_line_title(label, phone):
+    """Rebrand attribute that earns impressions: state help line + official phone in the title."""
+    t = f"{label} Medicare Help Line: {phone}"
+    if len(t) >= 60:
+        t = f"{label} Help Line: {phone}"
+    if len(t) >= 60:
+        t = f"{label} SHIP: {phone}"
+    if len(t) >= 60:
+        raise SystemExit(f"help-line title too long for {label}: {t}")
+    return t
+
+def under65_sentence(code, place):
+    if code == "yes":
+        return f"The NAIC chart says companies in {place} must offer Medigap to people under 65."
+    if code == "no":
+        return f"The NAIC chart lists no statewide requirement that every company in {place} sell Medigap to people under 65."
+    if code == "limited":
+        return f"Under 65 Medigap rights in {place} are limited on the NAIC chart. Ask the counseling program which letters are for sale."
+    if code == "waived":
+        return f"{place} uses a waived Medigap design. Ask the counseling program how under 65 rules work with that design."
+    return f"Confirm under 65 Medigap rules in {place} with the counseling program before you apply."
+
+def kind_heading(kind):
+    return {
+        "birthday": "Medigap birthday and switch rules",
+        "continuous": "Medigap year round switch rules",
+        "anniversary": "Medigap anniversary switch rules",
+        "aep_switch": "Medigap fall switch rules",
+        "waived_design": "Medigap design and timing",
+        "federal_only": "Medigap timing in this state",
+    }.get(kind, "Medigap timing in this state")
+
 def state_pages():
     for s in STATES:
         place = s["name"]
         label = "District of Columbia" if s["slug"] == "district-of-columbia" else s["name"]
         path = f'/states/{s["slug"]}/'
+        phone = s["ship_contacts"][0]["value"]
+        rule = rule_for(s["slug"])
         ship_rows = "".join(f'<tr><th scope="row">{E(c["label"])}</th><td>{E(c["value"])}</td></tr>' for c in s["ship_contacts"])
         med_rows = "".join(f'<tr><th scope="row">Phone</th><td>{E(p)}</td></tr>' for p in s["medicaid"]["phones"])
         doi = f'<p>State insurance department: <a href="{E(s["doi"])}" rel="noopener" target="_blank">homepage we confirmed</a>. Medigap companies are regulated there. We did not copy a rate sheet.</p>' if s["doi"] else "<p>We did not confirm a state insurance department homepage on this pass, so we are not guessing a web address. A SHIP counselor can point you to the office that regulates Medigap.</p>"
         higher = "<p>Medicare.gov says 2026 Medicare Savings Program income limits are slightly higher in this state than the federal table on our savings program page. We are not printing a higher dollar amount we did not read. Ask the Medicaid agency.</p>" if s["msp_higher"] else ""
         faqs = [
-            (f"Who offers free Medicare counseling in {place}?", f'{s["ship_name"]} is the program listed on shiphelp.org. The number on that page is {s["ship_contacts"][0]["value"]}.'),
+            (f"Who offers free Medicare counseling in {place}?", f'{s["ship_name"]} is the program listed on shiphelp.org. The number on that page is {phone}.'),
             (f"Where do I apply for a Medicare Savings Program in {place}?", f'Medicaid.gov lists {s["medicaid"]["agency"]}. Applications go to the state, not to this website.'),
             (f"Does {place} use the standard Medigap letters?", "No. See the Medigap note on this page and the federal chart." if s["medigap"] != "standard" else "Yes. Medicare.gov standardizes letters A, B, C, D, F, G, K, L, M, and N in this state. Prices still differ by company."),
+            (f"Does {place} have a Medigap birthday rule?", {
+                "birthday": f"Yes. See the birthday and switch rules on this page, which paraphrase the NAIC chart dated 11 May 2026{(' and the state page we cite' if rule.get('primary') else '')}.",
+                "continuous": f"No short birthday window. {place} uses a broader continuous switch right described on this page.",
+                "anniversary": f"Not a birthday window. {place} uses a policy anniversary switch right described on this page.",
+                "aep_switch": f"Not a birthday window. {place} allows a Medigap switch during the Medicare Annual Enrollment Period on the terms described on this page.",
+                "waived_design": f"No birthday rule on the NAIC chart. {place} uses a waived Medigap design. See the design note on this page.",
+                "federal_only": f"No. The NAIC chart dated 11 May 2026 lists no birthday rule for {place}. Start with the federal six month Medigap open enrollment window.",
+            }[rule["kind"]]),
         ]
         sources = [
             (f'{label} SHIP listing', s["shiphelp"]),
@@ -300,6 +347,9 @@ def state_pages():
             (f'{s["medicaid"]["agency"]} on Medicaid.gov', s["medicaid"]["directory"]),
             (s["medicaid"]["agency"], s["medicaid"]["url"]),
             ("Medicare Savings Programs", "https://www.medicare.gov/basics/costs/help/medicare-savings-programs"),
+            ("When can I buy Medigap?", "https://www.medicare.gov/health-drug-plans/medigap/basics/when-can-i-buy"),
+            ("Medicare enrollment periods", "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/when-can-i-join-a-health-or-drug-plan"),
+            NAIC_CHART,
         ]
         if s["medigap"] == "massachusetts":
             sources.append(("Medigap in Massachusetts", "https://www.medicare.gov/health-drug-plans/medigap/basics/compare-plan-benefits/massachusetts"))
@@ -311,19 +361,48 @@ def state_pages():
             sources.append(("Compare Medigap plan benefits", "https://www.medicare.gov/health-drug-plans/medigap/basics/compare-plan-benefits"))
         if s["doi"]:
             sources.append(("State insurance department", s["doi"]))
+        if rule.get("primary"):
+            sources.append(rule["primary"])
         extra = EXTRAS.get(s["slug"])
         if extra:
             faqs = faqs + list(extra["faqs"])
             sources = sources + list(extra["sources"])
-        checked = extra["checked"] if extra else CHECKED
-        h1 = extra["h1"] if extra else f"Medicare plan choices in {place}"
+        checked = STATE_CHECKED
+        h1 = extra["h1"] if extra else f"Medicare help in {place}: SHIP, Medigap and enrollment"
         extra_html = expand(extra["html"]) if extra else ""
-        compare = expand(extra["compare_html"]) if extra else ""
-        reads = extra["next_reads"] if extra else None
-        mid = next_reads_html(reads, "Related guides") if reads else ""
-        end = next_reads_html(reads, "Keep reading") if reads else ""
+        compare = expand(extra["compare_html"]) if extra else f'''<aside class="compare" aria-label="Check another state"><p><strong>Rules change by state.</strong> [[/states/california/|California]] and [[/states/oregon/|Oregon]] use birthday windows. [[/states/new-york/|New York]] keeps Medigap applications open all year. [[/states/florida/|Florida]] uses issue age pricing. The federal clock is on [[/guides/medigap-open-enrollment/|Medigap open enrollment]].</p></aside>'''
+        compare = expand(compare) if "[[" in compare else compare
+        reads = extra["next_reads"] if extra else [
+            ("/guides/medigap-open-enrollment/", "When Medigap open enrollment starts", "/assets/images/calculator-tax-forms-thumb.png", "Calculator, pen and paperwork on a kitchen table"),
+            ("/guides/enrollment-periods/", "Federal Medicare enrollment deadlines", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+            ("/guides/medicare-costs-2027/", "2027 Medicare premiums from CMS", "/assets/images/retirement-tea-papers-thumb.png", "Older hands resting on a mug beside printed charts and papers on a wooden table"),
+            ("/guides/ship-counseling/", "How free SHIP counseling works", "/assets/images/household-finances-paperwork-thumb.png", "Hands reviewing financial paperwork with a pen and coffee mug"),
+        ]
+        mid = next_reads_html(reads, "Related guides")
+        end = next_reads_html(reads, "Keep reading")
+        rule_html = f"<p>{E(rule['summary'])}</p><p>{E(rule['detail'])}</p><p>{E(under65_sentence(rule['under65'], place))}</p>"
+        enrollment = f'''<h2>Enrollment periods that apply in {E(place)}</h2>
+<p>These federal clocks are the same in every state. State Medigap extras sit on top of them. None of the rows below is a recommendation to enroll or to drop a plan.</p>
+<div class="tablewrap"><table class="list"><thead><tr><th scope="col">Period</th><th scope="col">When</th><th scope="col">What it is for</th></tr></thead><tbody>
+<tr><th scope="row">Initial Enrollment Period</th><td>7 months around the month you turn 65</td><td>Part A and Part B signup. Details on <a href="{u("/guides/initial-enrollment-period/")}">the IEP guide</a>.</td></tr>
+<tr><th scope="row">General Enrollment Period</th><td>January 1 to March 31</td><td>Part A and Part B if you missed the first window. A late penalty can apply.</td></tr>
+<tr><th scope="row">Open Enrollment Period</th><td>October 15 to December 7</td><td>Medicare Advantage and Part D changes for January 1. Not a Medigap underwriting reset.</td></tr>
+<tr><th scope="row">Medicare Advantage OEP</th><td>January 1 to March 31</td><td>One Advantage switch if you are already in an Advantage plan.</td></tr>
+<tr><th scope="row">Medigap open enrollment</th><td>6 months from Part B at age 65 or older</td><td>Federal right to buy any Medigap letter a company sells, without medical underwriting. State extras are in the next section.</td></tr>
+</tbody></table></div>
+<p class="note">Special enrollment periods also exist after work coverage ends or in other listed situations. See <a href="{u("/guides/special-enrollment-periods/")}">special enrollment periods</a> and <a href="{u("/guides/enrollment-periods/")}">the deadlines hub</a>.</p>'''
+        official = f'''<h2>Official Medicare.gov links</h2>
+<p>Compare plans and read federal rules on Medicare.gov. This site does not sell plans and does not open a quote form.</p>
+<ul>
+<li><a href="https://www.medicare.gov/plan-compare" rel="noopener" target="_blank">Medicare Plan Compare</a> for Advantage and Part D contracts sold where you live</li>
+<li><a href="https://www.medicare.gov/health-drug-plans/medigap/basics/compare-plan-benefits" rel="noopener" target="_blank">Medigap letter chart</a> for standardized benefits</li>
+<li><a href="https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/when-can-i-join-a-health-or-drug-plan" rel="noopener" target="_blank">When you can join a health or drug plan</a></li>
+<li><a href="https://www.medicare.gov/health-drug-plans/medigap/basics/when-can-i-buy" rel="noopener" target="_blank">When you can buy Medigap</a></li>
+<li><a href="https://www.medicare.gov/basics/costs/help/medicare-savings-programs" rel="noopener" target="_blank">Medicare Savings Programs</a></li>
+</ul>'''
         body = f'''<article class="prose"><h1>{E(h1)}</h1>{byline(checked)}{notice()}
-<div class="answer"><p><strong>Who to call in {E(place)}:</strong> {E(s["ship_name"])}, {E(s["ship_contacts"][0]["value"])}. For help paying premiums, {E(s["medicaid"]["agency"])} runs the state Medicaid and Medicare Savings Programs. We do not list private plan names or premiums.</p></div>
+<div class="answer"><p><strong>Who to call in {E(place)}:</strong> {E(s["ship_name"])}, {E(phone)}. Counseling is free. For help paying premiums, {E(s["medicaid"]["agency"])} runs Medicaid and the Medicare Savings Programs. We do not list private plan names or premiums, and we are not a licensed insurance agent.</p></div>
+{enrollment}
 <h2>Free counseling</h2>
 <div class="tablewrap"><table class="stats"><tbody>
 <tr><th scope="row">Program</th><td>{E(s["ship_name"])}</td></tr>
@@ -331,7 +410,12 @@ def state_pages():
 <tr><th scope="row">Program website</th><td><a href="{E(s["ship_url"])}" rel="noopener" target="_blank">Listed on shiphelp.org</a></td></tr>
 <tr><th scope="row">National SHIP line</th><td>1-877-839-2675</td></tr>
 </tbody></table></div>
-<p class="note">Numbers are copied from the shiphelp.org page for this state. If a line has changed, use the locator on that site.</p>
+<p class="note">Numbers are copied from the shiphelp.org page for this state. If a line has changed, use the locator on that site. Counselors do not sell policies.</p>
+<h2>{E(kind_heading(rule["kind"]))}</h2>
+{medigap_note(s)}
+{rule_html}
+{doi}{extra_html}{compare}
+{mid}
 <h2>Medicaid and Medicare Savings Programs</h2>
 <p>Medicare Savings Programs help pay Medicare premiums and, for QMB, other Medicare cost sharing. The 2026 federal income limits are on our <a href="{u("/guides/medicare-savings-programs/")}">savings program guide</a>. The state can use higher limits. Apply with the agency below, which is the row Medicaid.gov publishes.</p>
 <div class="tablewrap"><table class="stats"><tbody>
@@ -340,26 +424,35 @@ def state_pages():
 <tr><th scope="row">Website</th><td><a href="{E(s["medicaid"]["url"])}" rel="noopener" target="_blank">Agency link from Medicaid.gov</a></td></tr>
 </tbody></table></div>
 {higher}
-<h2>Medigap in this state</h2>
-{medigap_note(s)}
-{doi}{extra_html}{compare}
+{official}
 <h2>What is the same in every state</h2>
-<p>Part A and Part B rules, the 2026 federal premiums on our <a href="{u("/guides/medicare-costs-2026/")}">costs page</a>, and the <a href="{u("/guides/enrollment-periods/")}">enrollment deadlines</a> come from federal law. Advantage and drug plans that are actually sold here are local. Compare them on Medicare.gov or with the counseling program above. Read <a href="{u("/guides/original-medicare-vs-medicare-advantage/")}">Original Medicare or Medicare Advantage</a> before you pick a path.</p>
-{mid}{faq_block(faqs)}
+<p>Part A and Part B rules, the <a href="{u("/guides/medicare-costs-2027/")}">2027 federal premiums</a>, and the <a href="{u("/guides/enrollment-periods/")}">enrollment deadlines</a> come from federal law. Advantage and drug plans that are actually sold here are local. Compare them on Medicare.gov or with the counseling program above. Read <a href="{u("/guides/original-medicare-vs-medicare-advantage/")}">Original Medicare or Medicare Advantage</a> before you pick a path.</p>
+{faq_block(faqs)}
 <section class="sources"><h2>Sources</h2>{src_list(sources)}
-<p class="note">Last checked {checked}. SHIP facts are from that state's shiphelp.org page. Medicaid facts are from the Medicaid.gov state directory.</p></section>
-{end}<p class="related"><a href="{u("/states/")}">All states</a> · <a href="{u("/guides/ship-counseling/")}">About SHIP</a> · <a href="{u("/guides/how-to-compare-plans/")}">How to compare plans</a></p>
+<p class="note">Last checked {checked}. SHIP facts are from that state's shiphelp.org page. Medicaid facts are from the Medicaid.gov state directory. Medigap birthday and under 65 notes paraphrase the NAIC chart dated 11 May 2026, plus any state page linked above.</p></section>
+{end}<p class="related"><a href="{u("/states/")}">All states</a> · <a href="{u("/guides/ship-counseling/")}">About SHIP</a> · <a href="{u("/guides/medigap-open-enrollment/")}">Medigap open enrollment</a> · <a href="{u("/guides/how-to-compare-plans/")}">How to compare plans</a></p>
 </article>'''
-        if extra:
-            desc = extra["desc"]
+        # Help-line phone in the title is the attribute that works on the rebranded which* sites.
+        if extra and "1-" in extra.get("title", "") and len(extra["title"]) < 60:
             title = extra["title"]
-            mod = extra["modified"]
         else:
-            desc = f"Free Medicare counseling, Medicaid, and Medigap rules in {label}. Official phones, no plan sales."
-            if len(desc) > 155:
-                desc = f"SHIP, Medicaid, and Medigap contacts for {label}. Official numbers only. No plan sales."
-            title = f"Which Medicare Help Is in {label}?"
-            mod = None
+            title = help_line_title(label, phone)
+        kind_bit = {
+            "birthday": "birthday rule",
+            "continuous": "year round Medigap",
+            "anniversary": "anniversary switch",
+            "aep_switch": "fall Medigap switch",
+            "waived_design": "state Medigap design",
+            "federal_only": "federal Medigap window",
+        }[rule["kind"]]
+        desc = f"{s['ship_name']} is {phone}. {label} {kind_bit}, enrollment periods, Medicaid, and Medicare.gov links. No plan sales."
+        if len(desc) > 155:
+            desc = f"{label} SHIP {phone}. Medigap {kind_bit}, enrollment periods, and official links. No plan sales."
+        if len(desc) > 155:
+            desc = f"{label} Medicare help line {phone}. SHIP, Medigap rules, enrollment. No plan sales."
+        if len(desc) < 40:
+            desc = f"Free Medicare counseling and Medigap rules for {label}. Official phones only. No plan sales."
+        mod = STATE_MODIFIED
         write(path, page(path, title, desc, body, [article_ld(h1, path, modified=mod), faq_ld(faqs)],
                          [("/", "Home"), ("/states/", "States"), (path, label)], kind="article", lastmod=mod))
 
@@ -367,20 +460,21 @@ def states_index():
     items = []
     for s in STATES:
         label = "District of Columbia" if s["slug"] == "district-of-columbia" else s["name"]
-        items.append(f'<li><a href="{u("/states/" + s["slug"] + "/")}">{E(label)}</a></li>')
+        items.append(f'<li><a href="{u("/states/" + s["slug"] + "/")}">{E(label)}</a> · {E(s["ship_contacts"][0]["value"])}</li>')
     faqs = [
-        ("Which state page should I open?", "Open the state where you live. Each page lists the SHIP counseling program from shiphelp.org and the Medicaid agency from Medicaid.gov."),
+        ("Which state page should I open?", "Open the state where you live. Each page lists the SHIP counseling phone from shiphelp.org, Medigap timing for that state, enrollment periods, and Medicare.gov links."),
         ("Do these pages list private premiums?", "No. Federal rules that do not change by state are linked. Private plan names and premiums are not listed."),
+        ("Are these pages insurance advice?", "No. Which Senior Plan is not a licensed insurance agent or broker and does not sell or enroll anyone in plans."),
     ]
-    body = f'''<article class="prose"><h1>Plan guides for all 50 states and the District of Columbia</h1>{byline()}{notice()}
-<p>Each page lists the SHIP counseling program from shiphelp.org and the Medicaid agency from Medicaid.gov. Federal rules that do not change by state are linked, not repeated in full.</p>
+    body = f'''<article class="prose"><h1>Medicare help lines for all 50 states and the District of Columbia</h1>{byline(STATE_CHECKED)}{notice()}
+<p>Each page is a structured lookup for one state: the free SHIP counseling contact, that state's Medigap rules, federal enrollment periods, Medicaid Savings Program contacts, and Medicare.gov links. We cite shiphelp.org, Medicaid.gov, Medicare.gov, and the NAIC Medigap chart. We do not sell plans.</p>
 {picker()}
 <ul class="cols">{"".join(items)}</ul>
 {faq_block(faqs)}</article>'''
-    write("/states/", page("/states/", "Which State Medicare Page Should I Open?",
-                           "SHIP counseling phones and Medicaid agencies for all 50 states and the District of Columbia.",
-                           body, [article_ld("Plan guides for all 50 states and the District of Columbia", "/states/"), faq_ld(faqs)],
-                           [("/", "Home"), ("/states/", "States")], kind="article"))
+    write("/states/", page("/states/", "State Medicare Help Lines and Medigap Rules",
+                           "SHIP counseling phones, Medigap rules, and enrollment notes for all 50 states and the District of Columbia.",
+                           body, [article_ld("Medicare help lines for all 50 states and the District of Columbia", "/states/", modified=STATE_MODIFIED), faq_ld(faqs)],
+                           [("/", "Home"), ("/states/", "States")], kind="article", lastmod=STATE_MODIFIED))
 
 def home():
     cards = "".join(
@@ -476,11 +570,12 @@ def legal_pages():
 <h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
 <h2>Children</h2><p>The site is not directed to children under 13.</p>''', legal=True, modified="2026-11-19")
     simple("/disclaimer/", f"Disclaimer | {BRAND}", "Which Senior Plan is not a government site, does not sell insurance, and does not give insurance advice.",
-           "Disclaimer", f'''<p>Last updated {D}.</p>
+           "Disclaimer", f'''<p>Last updated {STATE_CHECKED}.</p>
 <h2>Not a government site</h2><p>Which Senior Plan is not affiliated with or endorsed by the U.S. government or the federal Medicare program. It is not a state Medicaid agency and not a SHIP program. The Medicare name on these pages identifies the federal program. It is not our name.</p>
+<h2>Not a licensed insurance agent</h2><p>{AGENT_LINE}</p>
 <h2>Not insurance advice and no sales</h2><p>This is not legal advice. This is not medical advice. This is not insurance advice. We do not sell plans, and we do not take leads. Enrollment deadlines and penalties are described so you can read the official rule. They are not a personal calculation.</p>
 <h2>Figures go stale</h2><p>We label 2026 amounts and the date we checked the source. The official page controls if they disagree. Private premiums are not on this site because we did not publish a number we did not read.</p>
-<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for a coverage decision you make after reading the site. See the <a href="{u("/terms/")}">terms of use</a>.</p>''', legal=True)
+<h2>Limitation of liability</h2><p>To the extent permitted by law, Joshua Israel Ventures LLC is not liable for a coverage decision you make after reading the site. See the <a href="{u("/terms/")}">terms of use</a>.</p>''', legal=True, modified=STATE_MODIFIED)
     simple("/copyright/", f"Copyright and DMCA Policy | {BRAND}", "Copyright notice and how to send a DMCA takedown for Which Senior Plan.",
            "Copyright and DMCA policy", f'''<p>Last updated {D}. Original text and graphics are owned by Joshua Israel Ventures LLC. Facts are cited to public government and SHIP pages. See the <a href="{u("/image-policy/")}">image policy</a>.</p>
 <h2>Reporting infringement</h2><p>Email <a href="mailto:joshuaofisrael@gmail.com">joshuaofisrael@gmail.com</a> with your name, a description of the work, the URL on our site, a good faith statement, a statement under penalty of perjury that you are the owner or authorized to act, and your signature. We review notices and remove material when the claim holds.</p>

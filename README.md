@@ -25,15 +25,16 @@ The exact launch command is in LAUNCH-NOTES.md. `check.py --launch` fails while 
 ## What v1 contains
 
 - 24 national guides under `/guides/` (20 at launch, plus give back and PACE on 18 Nov 2026, plus Medicare costs 2027 on 19 Nov 2026, plus 2027 IRMAA brackets on 20 Nov 2026)
-- 51 state pages (50 states and the District of Columbia) under `/states/`
+- 51 state pages (50 states and the District of Columbia) under `/states/`, each a structured lookup with the SHIP help line in the title, enrollment periods, state Medigap timing, Medicaid contacts, and Medicare.gov links
 - Home, guides index, states index with a state picker
 - About, editorial and sources policy, image policy, contact (mailto joshuaofisrael@gmail.com, no form), terms, privacy, disclaimer, advertising disclosure, copyright
-- `sitemap.xml` (83 URLs), `robots.txt` (Google, Bing, and AI crawlers, including Bytespider), `llms.txt`, IndexNow key file
+- Sitewide disclaimer that Which Senior Plan is not a licensed insurance agent or broker and does not sell or enroll anyone in plans
+- `sitemap.xml`, `robots.txt` (Google, Bing, and AI crawlers, including Bytespider), `llms.txt`, IndexNow key file
 - FAQPage, Article, BreadcrumbList, and home WebSite plus Organization schema
 
 ## Sources
 
-Checked 16 Nov 2026. Dollar amounts are 2026 figures only where Medicare.gov or CMS labels them 2026. SHIP names and phones are from each state's live page on shiphelp.org, not the April 2022 PDF. Medicaid agency names and phones are from the Medicaid.gov state directory. No private plan names or premiums.
+Checked 16 Nov 2026 for national guides; state pages rechecked 31 Dec 2026. Dollar amounts are 2026 or 2027 figures only where Medicare.gov or CMS labels them for that year. SHIP names and phones are from each state's live page on shiphelp.org, not the April 2022 PDF. Medicaid agency names and phones are from the Medicaid.gov state directory. Medigap birthday and under 65 notes paraphrase the NAIC chart dated 11 May 2026, plus primary state pages where linked. No private plan names or premiums.
 
 ## Launch later
 
