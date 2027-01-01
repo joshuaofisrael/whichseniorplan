@@ -1,0 +1,85 @@
+{
+  "origin": "http://127.0.0.1:38009",
+  "consent": {
+    "us_before": {
+      "track": [],
+      "localStorage": {},
+      "cookies": [],
+      "banner": 1,
+      "acceptRejectEqual": true
+    },
+    "us_after_reject": {
+      "track": [],
+      "localStorage": {
+        "wsp-consent": "denied"
+      },
+      "cookies": [],
+      "banner": 0
+    },
+    "us_withdraw_reopen": {
+      "banner": 1,
+      "track": [],
+      "localStorage": {
+        "wsp-consent": "denied"
+      }
+    },
+    "us_after_accept": {
+      "track": [
+        "https://www.googletagmanager.com/gtag/js?id=G-F440SDE14K",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-F440SDE14K&gtm=45je6cg1v9287252578za208zd9287252578xf1&_p=1798771065628&gcs=G101&gcd=13q3r3q3q5l1&npa=1&dma_cps=-&dma=0&cid=956348228.1798771066&frm=0&ngs=1&pscdl=denied&rcb=4&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938468~120385423~121049589~124411062~125040403~125040411&sid=1798771065&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2F&dt=Which%20Senior%20Health%20Plan%20Should%20I%20Pick%3F&_tu=CAAAABg&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=781"
+      ],
+      "localStorage": {
+        "wsp-consent": "granted"
+      },
+      "cookies": [
+        "_ga",
+        "_ga_F440SDE14K"
+      ],
+      "pageLocation": [
+        {
+          "0": "config",
+          "1": "G-F440SDE14K",
+          "2": {
+            "anonymize_ip": true,
+            "send_page_view": false,
+            "page_location": "http://127.0.0.1:38009/",
+            "page_path": "/",
+            "page_title": "Which Senior Health Plan Should I Pick?"
+          }
+        }
+      ]
+    },
+    "us_gpc": {
+      "track": [],
+      "localStorage": {
+        "wsp-consent": "denied"
+      },
+      "banner": 0
+    },
+    "eea_like_before": {
+      "note": "Locale/timezone only; real geo-IP cannot be simulated",
+      "track": [],
+      "banner": 1,
+      "localStorage": {}
+    },
+    "eea_like_after_reject": {
+      "track": [],
+      "localStorage": {
+        "wsp-consent": "denied"
+      }
+    }
+  },
+  "axe": {
+    "/": [],
+    "/guides/medicare-costs-2027/": [],
+    "/guides/irmaa-brackets-2027/": []
+  },
+  "live": {
+    "track_before_interaction": [
+      "https://www.googletagmanager.com/gtag/js?id=G-F440SDE14K",
+      "https://www.google-analytics.com/g/collect?v=2&tid=G-F440SDE14K&gtm=45je6cg1v9287252578za208zd9287252578xf1&_p=1798771073333&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=1938728100.1798771073&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938468~119404697~120385422~121049589~125040403~125040411&sid=1798771073&sct=1&seg=0&dl=https%3A%2F%2Fwhichseniorplan.com%2F&dt=Which%20Senior%20Health%20Plan%20Should%20I%20Pick%3F&_tu=CA&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=364"
+    ],
+    "note": "Live currently fetches gtag before Accept (ahead of repo). Branch target is deny-until-accept."
+  },
+  "generatedAt": "2027-01-01T02:37:55.602Z"
+}

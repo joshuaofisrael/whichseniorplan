@@ -68,6 +68,9 @@ figure.hero-thumb figcaption a{color:var(--muted);text-decoration:underline}
 .consent{position:fixed;z-index:40;left:0;right:0;bottom:0;background:#12324a;color:#fff;padding:.75rem 0;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
 .consent .wrap{display:flex;flex-wrap:wrap;gap:.55rem .6rem;align-items:center}
 .consent p{margin:0;flex:1 1 18rem}
+.consent-actions{flex:0 0 auto}
+.consent-actions .btn{min-width:7.5rem;text-align:center;background:#fff;color:#12324a;border-color:#fff}
+.consent-actions .btn:hover{background:#ffd78a;color:#1c1406;border-color:#ffd78a}
 @media (max-width:640px){
   .cols{columns:1}
   h1{font-size:1.6rem}

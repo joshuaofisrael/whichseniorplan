@@ -149,28 +149,29 @@ next_reads=[
 
 add(
 path="/guides/part-d/",
-title="Medicare Part D Drug Coverage | Which Senior Plan",
+title="Medicare Part D 2027: $700 Deductible, $2,400 Cap",
 h1="Medicare Part D drug coverage",
-desc="How 2026 Part D works: a $615 deductible, 25 percent coinsurance, and a $2,100 out of pocket cap. Plan premiums are not listed here.",
-modified="2026-11-20",
-checked="20 Nov 2026",
+desc="How Part D works in 2027: deductible up to $700, out of pocket cap $2,400, and the 2026 figures kept for comparison. Plan premiums are not listed.",
+modified="2027-01-01",
+checked="1 Jan 2027",
 body="""
-<div class="answer"><p><strong>Short version:</strong> Part D is outpatient drug coverage from a private plan that follows Medicare rules. In 2026 the standard deductible is $615 and the out of pocket cap is $2,100. After that cap you pay nothing for covered drugs. Your actual premium and drug prices depend on the plan.</p></div>
+<div class="answer"><p><strong>Short version:</strong> Part D is outpatient drug coverage from a private plan that follows Medicare rules. For 2027, Medicare.gov lists a deductible ceiling of $700 and an out of pocket threshold of $2,400. After that threshold you pay nothing for covered Part D drugs for the rest of the year. The 2026 figures were $615 and $2,100. Your actual premium and drug prices depend on the plan.</p></div>
+<aside class="compare" aria-label="Related costs"><p><strong>Need the full federal table?</strong> Part A and Part B dollars, plus these Part D ceilings, are on the [[/guides/medicare-costs-2027/|2027 costs page]]. Income surcharges are on the [[/guides/irmaa-brackets-2027/|2027 IRMAA page]].</p></aside>
 <p>You can get Part D as a standalone drug plan alongside Original Medicare, or as part of a Medicare Advantage plan. Medicare.gov says you need Part A or Part B to join a standalone drug plan, and both Part A and Part B to join a Medicare Advantage plan.</p>
-<p>CMS describes the 2026 standard benefit in three phases. You pay the full cost of covered drugs until you meet the $615 deductible. Then you pay 25 percent coinsurance until your out of pocket spending reaches $2,100. In the catastrophic phase you pay no cost sharing for covered Part D drugs. Plans can charge a lower deductible than $615. The deductible on a specific plan is not something we guess.</p>
+<p>Medicare.gov describes the standard benefit in three phases. You pay the full cost of covered drugs until you meet the plan deductible, which may not exceed $700 in 2027 ($615 was the 2026 ceiling). Then you usually pay 25 percent coinsurance until your out of pocket spending reaches $2,400 in 2027 ($2,100 in 2026). In the catastrophic phase you pay no cost sharing for covered Part D drugs. Plans can charge a lower deductible than the ceiling. The deductible on a specific plan is not something we guess.</p>
 <!--NEXT_READS-->
-<p>The monthly premium is set by the plan, not by a single national price. CMS also announced that the 2026 Part D base beneficiary premium is $38.99. That figure is used to calculate the [[/guides/general-enrollment-and-penalties/|late enrollment penalty]]. It is not the premium printed on every plan. People with higher incomes pay an extra Part D amount on top of the plan premium. The 2026 brackets are on the [[/guides/medicare-costs-2026/|2026 costs page]]. How Social Security sets the year, and the 2027 brackets CMS published on 17 Nov 2026, are on the [[/guides/irmaa-brackets-2027/|2027 IRMAA page]].</p>
+<p>The monthly premium is set by the plan, not by a single national price. Medicare.gov lists the national base beneficiary premium used in the late enrollment penalty formula as $41.33 in 2027 ($38.99 in 2026). That figure is used to calculate the [[/guides/general-enrollment-and-penalties/|late enrollment penalty]]. It is not the premium printed on every plan. People with higher incomes pay an extra Part D amount on top of the plan premium. The 2027 brackets are on the [[/guides/irmaa-brackets-2027/|2027 IRMAA page]]; the 2026 table stays on the [[/guides/medicare-costs-2026/|2026 costs page]].</p>
 <p>If you go 63 days or more without Part D or other creditable drug coverage after your first chance to join, you can owe a penalty for as long as you have drug coverage. [[/guides/extra-help/|Extra Help]] can remove that penalty and lower drug costs if you qualify. People with Medicaid or Extra Help may be able to change drug coverage once a month. Most other people can join or switch only during published enrollment periods.</p>
 """,
 faqs=[
-("Is $38.99 the Part D premium I will pay?", "No. That is the 2026 national base beneficiary premium CMS uses in the penalty formula. The premium you pay is whatever the plan charges, plus any income related amount."),
-("What is the most I pay for covered drugs in 2026?", "CMS set the annual out of pocket threshold at $2,100. After you reach it, you pay no cost sharing for covered Part D drugs."),
-("Does every plan have a $615 deductible?", "No. $615 is the standard deductible for 2026. A plan can use a lower deductible. Check that plan."),
+("Is $41.33 the Part D premium I will pay?", "No. That is the 2027 national base beneficiary premium Medicare.gov uses in the penalty formula. The premium you pay is whatever the plan charges, plus any income related amount."),
+("What is the most I pay for covered drugs in 2027?", "Medicare.gov lists the annual out of pocket threshold at $2,400. After you reach it, you pay no cost sharing for covered Part D drugs for the rest of the year."),
+("Does every plan have a $700 deductible?", "No. $700 is the 2027 ceiling. A plan can use a lower deductible. Check that plan."),
 ],
 sources=[
-("Final CY 2026 Part D redesign program instructions", "https://www.cms.gov/newsroom/fact-sheets/final-cy-2026-part-d-redesign-program-instructions"),
 ("How much does Medicare drug coverage cost?", "https://www.medicare.gov/health-drug-plans/part-d/basics/costs"),
-("CY 2026 Part D base beneficiary premium", "https://www.cms.gov/files/document/july-28-2025-parts-c-d-announcement.pdf"),
+("2027 Medicare Parts A and B premiums and deductibles", "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"),
+("Announcement of CY 2027 MA Capitation Rates and Part C and Part D Payment Policies", "https://www.cms.gov/files/document/2027-announcement.pdf"),
 ("Joining a plan", "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan"),
 ],
 related=[("/guides/extra-help/", "Extra Help"), ("/guides/medicare-costs-2027/", "2027 costs"), ("/guides/general-enrollment-and-penalties/", "Late penalties"), ("/guides/irmaa-brackets-2027/", "2027 IRMAA")],
